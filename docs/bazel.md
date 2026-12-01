@@ -51,7 +51,7 @@ Built, each in its own repo's `docs/bazel.md`, on branches `feat/bazel`:
   and run offline. `standards.bzl` is there (STANDARDS, LEGACY_NETS,
   DIFFERENTIAL), and `//manifests:all`. Measured: one ERC20 vector edited
   gives `Executed 2 out of 47` matrix tests.
-- **pflow-cosmwasm**. pflow-rs comes in as a crate_universe git dependency
+- **pflow-cosmwasm** (pflow-xyz/pflow-cosmwasm#4). pflow-rs comes in as a crate_universe git dependency
   (Cargo.lock's rev), not a `bazel_dep` yet: its pinned rev has no
   MODULE.bazel, so `standards.bzl` and the vectors splitter are copies until
   the rev moves past pflow-rs#25. Per standard: `_codegen`, `_conformance`,
@@ -71,6 +71,13 @@ from the two repos above.
   crate_universe vendors it alone (pflow-solidity's `../../../pflow-cel/...`).
   Fix it with a crate annotation: a patch plus `compile_data`, with the path
   passed in through `rustc_env` `$(execpath)`, which rules_rust makes absolute.
+- In a git dependency, rules_rust cannot resolve `version.workspace = true`,
+  so `CARGO_PKG_VERSION` is `0.0.0`. Fix it with an extra `rustc_env_files`
+  entry; plain `rustc_env` does not override the crate's own env file.
+- cosmwasm-derive's `#[entry_point]` emits the wasm exports only when
+  `CARGO_PRIMARY_PACKAGE` is set; set it on the contract cdylib. Anchor's
+  macros may read Cargo env vars too, so check that before trusting a
+  Bazel-built `.so`.
 - Tests that read fixtures through `env!("CARGO_MANIFEST_DIR")` need it set
   to the package path, relative to the runfiles root (the macros in
   pflow-rs's `bazel/rust.bzl`).
