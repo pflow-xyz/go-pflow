@@ -2,6 +2,9 @@ load("@bazel_gazelle//:def.bzl", "gazelle")
 load("@io_bazel_rules_go//go:def.bzl", "TOOLS_NOGO", "nogo")
 
 # gazelle:prefix github.com/pflow-xyz/go-pflow
+# cel is a separate Go module (cel/go.mod) with its own dependencies (cel-go),
+# built with go, not Bazel; .bazelignore keeps it out of the graph too.
+# gazelle:exclude cel
 gazelle(name = "gazelle")
 
 # Static analysis run as part of every `bazel build` (go vet + x/tools passes).
