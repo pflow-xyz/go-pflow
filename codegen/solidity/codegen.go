@@ -117,6 +117,11 @@ func (g *generator) generateConstructor() string {
 	b.WriteString("    // ============ Constructor ============\n\n")
 	b.WriteString("    constructor() {\n")
 	b.WriteString("        contractOwner = msg.sender;\n")
+	// A schema's own scalar address state named owner (a model that gates
+	// actions with caller == owner) starts at the deployer, as its genesis.
+	if st := g.schema.StateByID("owner"); st != nil && st.Type == "address" {
+		b.WriteString("        owner = msg.sender;\n")
+	}
 	b.WriteString("        emit OwnershipTransferred(address(0), msg.sender);\n")
 	b.WriteString("    }\n\n")
 
@@ -270,7 +275,7 @@ func (g *generator) inferEventParams(action tokenmodel.Action) string {
 		for _, key := range arc.Keys {
 			params[key] = inferParamType(key)
 		}
-		if arc.Value != "" {
+		if arc.Value != "" && !isLiteralValue(arc.Value) {
 			params[arc.Value] = g.inferValueType(arc)
 		}
 	}
@@ -279,10 +284,11 @@ func (g *generator) inferEventParams(action tokenmodel.Action) string {
 		for _, key := range arc.Keys {
 			params[key] = inferParamType(key)
 		}
-		if arc.Value != "" {
+		if arc.Value != "" && !isLiteralValue(arc.Value) {
 			params[arc.Value] = g.inferValueType(arc)
 		}
 	}
+	g.dropStateNames(params)
 
 	// Build param list
 	var parts []string
@@ -403,7 +409,7 @@ func (g *generator) collectFunctionParams(action tokenmodel.Action) map[string]s
 		for _, key := range arc.Keys {
 			params[key] = inferParamType(key)
 		}
-		if arc.Value != "" {
+		if arc.Value != "" && !isLiteralValue(arc.Value) {
 			params[arc.Value] = inferParamType(arc.Value)
 		}
 	}
@@ -412,7 +418,7 @@ func (g *generator) collectFunctionParams(action tokenmodel.Action) map[string]s
 		for _, key := range arc.Keys {
 			params[key] = inferParamType(key)
 		}
-		if arc.Value != "" {
+		if arc.Value != "" && !isLiteralValue(arc.Value) {
 			params[arc.Value] = inferParamType(arc.Value)
 		}
 	}
@@ -429,8 +435,32 @@ func (g *generator) collectFunctionParams(action tokenmodel.Action) map[string]s
 
 	// Remove 'caller' - we use msg.sender
 	delete(params, "caller")
+	// A guard's reference to a state (owners[tokenId], caller == owner) reads
+	// storage; it is never a parameter.
+	g.dropStateNames(params)
 
 	return params
+}
+
+// dropStateNames removes the schema's state IDs from a parameter set.
+func (g *generator) dropStateNames(params map[string]string) {
+	for _, st := range g.schema.States {
+		delete(params, st.ID)
+	}
+}
+
+// isLiteralValue reports whether an arc value is a literal (an integer such as
+// "1", or true/false) rather than the name of a binding.
+func isLiteralValue(v string) bool {
+	if v == "true" || v == "false" {
+		return true
+	}
+	for _, c := range v {
+		if c < '0' || c > '9' {
+			return false
+		}
+	}
+	return len(v) > 0
 }
 
 func (g *generator) formatParams(params map[string]string) string {
@@ -553,7 +583,7 @@ func (g *generator) inferEventArgs(action tokenmodel.Action) string {
 		for _, key := range arc.Keys {
 			params[key] = true
 		}
-		if arc.Value != "" {
+		if arc.Value != "" && !isLiteralValue(arc.Value) {
 			params[arc.Value] = true
 		}
 	}
@@ -562,9 +592,12 @@ func (g *generator) inferEventArgs(action tokenmodel.Action) string {
 		for _, key := range arc.Keys {
 			params[key] = true
 		}
-		if arc.Value != "" {
+		if arc.Value != "" && !isLiteralValue(arc.Value) {
 			params[arc.Value] = true
 		}
+	}
+	for _, st := range g.schema.States {
+		delete(params, st.ID)
 	}
 
 	var parts []string
@@ -616,6 +649,11 @@ func (g *generator) generateArcOperations(actionID string) (inputs []string, out
 			} else if strings.Contains(valueType, "uint256") {
 				// Decrement for numeric maps
 				inputs = append(inputs, fmt.Sprintf("%s -= %s;", accessor, value))
+			} else if valueType == "address" || valueType == "bool" {
+				// An input arc on an address or bool map clears the slot
+				// (ERC-721: a transfer or burn clears the owner and the
+				// approval before any output arc writes the new value).
+				inputs = append(inputs, fmt.Sprintf("delete %s;", accessor))
 			}
 		} else {
 			// Simple state decrement
@@ -969,7 +1007,7 @@ func inferParamType(name string) string {
 	switch name {
 	case "from", "to", "owner", "spender", "operator", "receiver", "beneficiary", "caller":
 		return "address"
-	case "approved":
+	case "approved", "isApproved":
 		return "bool"
 	case "id", "tokenId", "amount", "assets", "shares", "nftAmount", "claimAmount", "unvestedAmount", "yieldAmount", "total", "start", "cliff", "end":
 		return "uint256"

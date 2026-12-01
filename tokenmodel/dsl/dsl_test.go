@@ -227,16 +227,17 @@ const erc020DSL = `
 		(state allowances :type map[address]map[address]uint256 :exported))
 
 	(actions
-		(action transfer :guard {balances[from] >= amount && to != address(0)})
-		(action approve)
+		(action transfer :guard {from == caller && balances[from] >= amount && to != address(0)})
+		(action approve :guard {owner == caller && current == allowances[owner][spender]})
 		(action transferFrom :guard {balances[from] >= amount && allowances[from][caller] >= amount})
 		(action mint :guard {to != address(0)})
-		(action burn :guard {balances[from] >= amount}))
+		(action burn :guard {from == caller && balances[from] >= amount}))
 
 	(arcs
 		(arc balances -> transfer :keys (from))
 		(arc transfer -> balances :keys (to))
-		(arc approve -> allowances :keys (owner spender))
+		(arc allowances -> approve :keys (owner spender) :value current)
+		(arc approve -> allowances :keys (owner spender) :value amount)
 		(arc balances -> transferFrom :keys (from))
 		(arc allowances -> transferFrom :keys (from caller))
 		(arc transferFrom -> balances :keys (to))
@@ -288,13 +289,13 @@ func TestInterpret_ERC020(t *testing.T) {
 	if transfer == nil {
 		t.Fatal("expected transfer action")
 	}
-	if transfer.Guard != "balances[from] >= amount && to != address(0)" {
+	if transfer.Guard != "from == caller && balances[from] >= amount && to != address(0)" {
 		t.Errorf("unexpected guard: %q", transfer.Guard)
 	}
 
 	// Verify arcs
-	if len(schema.Arcs) != 10 {
-		t.Errorf("expected 10 arcs, got %d", len(schema.Arcs))
+	if len(schema.Arcs) != 11 {
+		t.Errorf("expected 11 arcs, got %d", len(schema.Arcs))
 	}
 
 	// Verify constraints
@@ -327,7 +328,7 @@ func TestGenerateGo_ERC020(t *testing.T) {
 	if !strings.Contains(code, `Exported: true`) {
 		t.Error("expected exported flag")
 	}
-	if !strings.Contains(code, `Guard: "balances[from] >= amount && to != address(0)"`) {
+	if !strings.Contains(code, `Guard: "from == caller && balances[from] >= amount && to != address(0)"`) {
 		t.Error("expected transfer guard")
 	}
 	if !strings.Contains(code, `Keys: []string{"from"}`) {

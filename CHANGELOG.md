@@ -7,6 +7,49 @@ stage-expansion and schedules landing in the engine.
 
 ## Unreleased
 
+- **`examples/erc`: the ERC models fixed** (faults the pflow-rs contract
+  backends found; pflow-rs's canonical list carries the same fixes). The
+  schemas change, so their CIDs and generated Solidity change; the cel
+  conformance vectors keep the pre-fix nets until pflow-rs regenerates them.
+  - ERC-20 `transfer` and `burn` require `from == caller`: EIP-20 `transfer`
+    "transfers `_value` amount of tokens to address `_to`" from the caller,
+    and only `transferFrom` moves someone else's tokens (OpenZeppelin
+    `ERC20.transfer` / `ERC20Burnable.burn` act on `_msgSender()`).
+  - ERC-20 `approve` sets the allowance instead of adding to it, and only for
+    the caller (`owner == caller`): EIP-20 `approve` "If this function is
+    called again it overwrites the current allowance with `_value`". A binding
+    `current` is pinned by the guard `current == allowances[owner][spender]`,
+    an input arc takes it out and the output arc puts `amount` in.
+  - ERC-721 arcs carry explicit values (`=1` on balances, `=to` on owners and
+    approvals, `=isApproved` on operators) where they moved the default
+    `amount`, which broke the model's own `ownership` constraint; transfer and
+    burn clear the approval (EIP-721: "the approved address for this NFT" is
+    reset on transfer; OpenZeppelin `ERC721._update`).
+    `setApprovalForAll` keys the caller (`owner := caller`) and refuses
+    `operator == address(0)` (OpenZeppelin `ERC721InvalidOperator`); `approve`
+    refuses the current owner (OpenZeppelin 4.x `ERC721.approve`: "approval to
+    current owner"); `burn` requires `owners[tokenId] == from`;
+    `transferFrom` and `mint` refuse `to == address(0)` (EIP-721
+    `transferFrom`: "Throws if `_to` is the zero address"; OpenZeppelin
+    `ERC721InvalidReceiver`).
+  - ERC-1155 `mint` is owner-only: an `owner` address state set at genesis
+    and `caller == owner` (EIP-1155 leaves minting to the implementation;
+    OpenZeppelin's presets gate it with `MINTER_ROLE`). `setApprovalForAll`
+    keys the caller (EIP-1155: "Enable or disable approval for a third party
+    ('operator') to manage all of the caller's tokens").
+  - `codegen/solidity`: a literal arc value (`1`, `true`) is no longer
+    emitted as a parameter or event field; a guard's reference to a state is
+    never a parameter; an input arc on an address or bool map clears the slot
+    (`delete`); `isApproved` is a `bool`; a scalar `owner` address state starts
+    at the deployer. The generated ERC-20 and ERC-721 now compile apart from
+    the existing `currentEpoch` gap.
+  - `examples/erc/erc_test.go` runs each model with contract semantics over a
+    bounded random walk (5 seeds × 4000 steps) and checks every declared
+    constraint (`conservation`, `non_negative`, `ownership`, plus exact
+    ERC-721 balance counts) after each firing, and pins the stranger,
+    approve-sets and owner-only cases. The tokenmodel/dsl ERC-20 fixtures
+    mirror the fixed model.
+
 - **`cel`: CEL validation of proposed firings**, a new Go module
   (`github.com/pflow-xyz/go-pflow/cel`, its own `go.mod`) that changes no
   existing package. `ValidateFiring` checks that a proposed transaction (net,

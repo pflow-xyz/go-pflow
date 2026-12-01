@@ -8,8 +8,9 @@ import (
 	"github.com/pflow-xyz/go-pflow/tokenmodel/dsl"
 )
 
-// erc20 is go-pflow's examples/erc ERC-20 (a main package, so not
-// importable): the model as written, with no caller == from guard.
+// erc20 is go-pflow's examples/erc ERC-20 as it stood at 2a9a0e5 (a main
+// package, so not importable), with no caller == from guard: the net the
+// conformance vectors carry. examples/erc has since been fixed.
 func erc20() *Net {
 	s := dsl.Build("ERC20Token").
 		Version("ERC-020:1.0.0").

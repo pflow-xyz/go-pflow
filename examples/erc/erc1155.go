@@ -11,6 +11,7 @@ import (
 // tokens in a single contract.
 //
 // States:
+//   - owner: the contract's administrator, set at genesis
 //   - balances: map of tokenId → address → amount
 //   - operators: map of owner → operator → bool
 //   - tokenSupply: map of tokenId → total supply
@@ -18,13 +19,18 @@ import (
 // Actions:
 //   - safeTransferFrom: transfer single token type
 //   - safeBatchTransferFrom: transfer multiple token types
-//   - setApprovalForAll: approve operator for all tokens
-//   - mint: create tokens
+//   - setApprovalForAll: approve operator for all of the caller's tokens
+//   - mint: create tokens (owner only)
 //   - burn: destroy tokens
+//
+// EIP-1155 leaves minting to the implementation; this model makes it
+// privileged, as OpenZeppelin's ERC1155PresetMinterPauser does, with an
+// owner address held in state and set at genesis (caller == owner).
 func NewERC1155(name string) *tokenmodel.Schema {
 	return dsl.Build(name).
 		Version("ERC-1155:1.0.0").
 		// States
+		Data("owner", "address").
 		Data("balances", "map[uint256]map[address]uint256").Exported().
 		Data("operators", "map[address]map[address]bool").Exported().
 		Data("tokenSupply", "map[uint256]uint256").
@@ -32,7 +38,7 @@ func NewERC1155(name string) *tokenmodel.Schema {
 		Action("safeTransferFrom").Guard("balances[tokenId][from] >= amount && (caller == from || operators[from][caller])").
 		Action("safeBatchTransferFrom").Guard("caller == from || operators[from][caller]").
 		Action("setApprovalForAll").
-		Action("mint").
+		Action("mint").Guard("caller == owner").
 		Action("burn").Guard("balances[tokenId][from] >= amount && (caller == from || operators[from][caller])").
 		// SafeTransferFrom flows
 		Flow("balances", "safeTransferFrom").Keys("tokenId", "from").
@@ -40,8 +46,8 @@ func NewERC1155(name string) *tokenmodel.Schema {
 		// SafeBatchTransferFrom flows (batch operations on same state)
 		Flow("balances", "safeBatchTransferFrom").Keys("tokenId", "from").
 		Flow("safeBatchTransferFrom", "balances").Keys("tokenId", "to").
-		// SetApprovalForAll flows
-		Flow("setApprovalForAll", "operators").Keys("owner", "operator").
+		// SetApprovalForAll flows: the owner is the caller, never a parameter
+		Flow("setApprovalForAll", "operators").Keys("caller", "operator").Value("isApproved").
 		// Mint flows
 		Flow("mint", "balances").Keys("tokenId", "to").
 		Flow("mint", "tokenSupply").Keys("tokenId").

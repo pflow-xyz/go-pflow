@@ -40,7 +40,8 @@ against this plain one.
 
 ## Worked example: an ERC-20 transfer
 
-This repo's `examples/erc` ERC-20 (`NewERC020`) has a data
+The ERC-20 the conformance vectors carry (this repo's `examples/erc`
+`NewERC020` as it stood at `2a9a0e5`, before the ERC model fixes) has a data
 place `balances: map[address]uint256`, an action `transfer` with the guard
 `balances[from] >= amount && to != address(0)`, and two arcs:
 `balances -[from]-> transfer` and `transfer -[to]-> balances`, each carrying
@@ -77,9 +78,12 @@ and it is `marking_mismatch` at `totalSupply`; ask to move 61 and it is
 out or leave the entry absent: absent entries hold their type's zero, so
 both are the same marking.
 
-The model has no `caller == from` guard, so anyone may move anyone's tokens,
+That model has no `caller == from` guard, so anyone may move anyone's tokens,
 and the vectors say so (`erc20-transfer-by-stranger` is valid). A model is
-the place to fix that; the validator checks the model as written.
+the place to fix that; the validator checks the model as written. The model
+has since been fixed (`examples/erc`: transfer and burn require
+`from == caller`, approve sets the allowance; see `CHANGELOG.md`); the vectors
+keep the old net until pflow-rs regenerates them from its corrected list.
 
 ## The initial marking is a point from the unit
 

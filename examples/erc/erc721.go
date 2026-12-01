@@ -16,9 +16,15 @@ import (
 // Actions:
 //   - transferFrom: transfer token ownership
 //   - approve: approve single token transfer
-//   - setApprovalForAll: approve operator for all tokens
+//   - setApprovalForAll: approve operator for all of the caller's tokens
 //   - mint: create new token
 //   - burn: destroy token
+//
+// Every arc names the value it moves: a token is one unit of balance (=1),
+// ownership is an address (=to), an operator flag is a bool (=isApproved).
+// An input arc on an address or bool map clears the slot. Without the
+// explicit values the arcs would move the default binding amount, and the
+// ownership constraint below would not hold.
 func NewERC721(name string) *tokenmodel.Schema {
 	return dsl.Build(name).
 		Version("ERC-721:1.0.0").
@@ -28,27 +34,28 @@ func NewERC721(name string) *tokenmodel.Schema {
 		Data("operators", "map[address]map[address]bool").
 		Data("balances", "map[address]uint256").
 		// Actions with guards
-		Action("transferFrom").Guard("owners[tokenId] == from && (caller == from || approved[tokenId] == caller || operators[from][caller])").
-		Action("approve").Guard("owners[tokenId] == caller || operators[owners[tokenId]][caller]").
-		Action("setApprovalForAll").
-		Action("mint").Guard("owners[tokenId] == address(0)").
-		Action("burn").Guard("owners[tokenId] == caller || approved[tokenId] == caller || operators[owners[tokenId]][caller]").
+		Action("transferFrom").Guard("owners[tokenId] == from && to != address(0) && (caller == from || approved[tokenId] == caller || operators[from][caller])").
+		Action("approve").Guard("(owners[tokenId] == caller || operators[owners[tokenId]][caller]) && to != owners[tokenId]").
+		Action("setApprovalForAll").Guard("operator != address(0)").
+		Action("mint").Guard("owners[tokenId] == address(0) && to != address(0)").
+		Action("burn").Guard("owners[tokenId] == from && (owners[tokenId] == caller || approved[tokenId] == caller || operators[owners[tokenId]][caller])").
 		// TransferFrom flows
 		Flow("owners", "transferFrom").Keys("tokenId").
-		Flow("transferFrom", "owners").Keys("tokenId").
 		Flow("approved", "transferFrom").Keys("tokenId"). // clears approval
-		Flow("balances", "transferFrom").Keys("from").
-		Flow("transferFrom", "balances").Keys("to").
+		Flow("balances", "transferFrom").Keys("from").Value("1").
+		Flow("transferFrom", "owners").Keys("tokenId").Value("to").
+		Flow("transferFrom", "balances").Keys("to").Value("1").
 		// Approve flows
-		Flow("approve", "approved").Keys("tokenId").
-		// SetApprovalForAll flows
-		Flow("setApprovalForAll", "operators").Keys("owner", "operator").
+		Flow("approve", "approved").Keys("tokenId").Value("to").
+		// SetApprovalForAll flows: the owner is the caller, never a parameter
+		Flow("setApprovalForAll", "operators").Keys("caller", "operator").Value("isApproved").
 		// Mint flows
-		Flow("mint", "owners").Keys("tokenId").
-		Flow("mint", "balances").Keys("to").
+		Flow("mint", "owners").Keys("tokenId").Value("to").
+		Flow("mint", "balances").Keys("to").Value("1").
 		// Burn flows
 		Flow("owners", "burn").Keys("tokenId").
-		Flow("balances", "burn").Keys("from").
+		Flow("approved", "burn").Keys("tokenId"). // clears approval
+		Flow("balances", "burn").Keys("from").Value("1").
 		// Invariants
 		Constraint("ownership", "forall t: owners[t] != address(0) => balances[owners[t]] >= 1").
 		MustSchema()
