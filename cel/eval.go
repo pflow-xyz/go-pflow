@@ -7,6 +7,9 @@ import (
 
 	celgo "cel.dev/cel-go/cel"
 	"cel.dev/cel-go/common/types"
+
+	"github.com/pflow-xyz/go-pflow/tokenmodel"
+	"github.com/pflow-xyz/go-pflow/tokenmodel/guard"
 )
 
 var (
@@ -51,58 +54,79 @@ func EvalCEL(source string, activation map[string]any) (bool, error) {
 }
 
 // Activation is what a guard sees: every place of the canonical marking as
-// a variable (integer-keyed maps with integer keys) and every binding.
+// a variable (integer-keyed maps with integer keys, a declared struct with
+// every field, missing ones at their zero) and every binding.
 func Activation(net *Net, m Marking, b Bindings) map[string]any {
+	return activation(net.Schema, m, b)
+}
+
+func activation(s *tokenmodel.Schema, m Marking, b Bindings) map[string]any {
 	act := make(map[string]any, len(m)+len(b))
 	for k, v := range b {
 		act[k] = v
 	}
-	for i := range net.Schema.States {
-		st := &net.Schema.States[i]
+	for i := range s.States {
+		st := &s.States[i]
 		if v, ok := m[st.ID]; ok {
-			act[st.ID] = toCEL(v, stateType(st))
+			act[st.ID] = toCEL(s, v, stateType(st))
 		}
 	}
 	return act
 }
 
-func toCEL(v any, t *valueType) any {
-	if t == nil || !t.isMap {
+func toCEL(s *tokenmodel.Schema, v any, t *valueType) any {
+	if t == nil {
 		return v
 	}
 	obj, ok := v.(map[string]any)
 	if !ok {
 		return v
 	}
+	if !t.isMap {
+		st := s.StructType(t.name)
+		if st == nil {
+			return v
+		}
+		out := make(map[string]any, len(st.Fields))
+		for _, f := range st.Fields {
+			ft := parseType(f.Type)
+			if e, ok := obj[f.Name]; ok {
+				out[f.Name] = toCEL(s, e, ft)
+			} else {
+				out[f.Name] = toCEL(s, ft.fullZero(s), ft)
+			}
+		}
+		return out
+	}
 	if intKeyed(t.key) {
 		out := make(map[int64]any, len(obj))
 		for k, e := range obj {
 			n, _ := strconv.ParseInt(k, 10, 64)
-			out[n] = toCEL(e, t.elem)
+			out[n] = toCEL(s, e, t.elem)
 		}
 		return out
 	}
 	out := make(map[string]any, len(obj))
 	for k, e := range obj {
-		out[k] = toCEL(e, t.elem)
+		out[k] = toCEL(s, e, t.elem)
 	}
 	return out
 }
 
-func checkGuard(net *Net, m Marking, transition string, binds map[string]any) *Violation {
-	src, ok, err := ActionGuardCEL(net.Schema, transition)
+// checkNode evaluates a desugared guard (or access conjunct) in CEL over
+// the canonical marking and the bindings: nil when it holds, else the
+// violation, with falseKind when it evaluates to false.
+func checkNode(s *tokenmodel.Schema, n guard.Node, m Marking, binds map[string]any, transition string, falseKind Kind) *Violation {
+	src, err := GuardToCEL(n, s)
 	if err != nil {
 		return &Violation{Kind: GuardUntranslatable, Place: transition, Detail: err.Error()}
 	}
-	if !ok {
-		return nil
-	}
-	holds, err := EvalCEL(src, Activation(net, m, Bindings(binds)))
+	holds, err := EvalCEL(src, activation(s, m, Bindings(binds)))
 	if err != nil {
 		return &Violation{Kind: GuardError, Place: transition, Detail: err.Error()}
 	}
 	if !holds {
-		return &Violation{Kind: GuardFalse, Place: transition, Detail: src}
+		return &Violation{Kind: falseKind, Place: transition, Detail: src}
 	}
 	return nil
 }

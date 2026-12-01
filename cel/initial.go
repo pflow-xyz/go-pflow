@@ -16,6 +16,11 @@ func Unit() Marking { return Marking{} }
 // An opaque type with no initial value has no point to pick and contributes
 // nothing.
 func Point(st tokenmodel.State) Marking {
+	return pointIn(nil, st)
+}
+
+// pointIn is Point with the schema's struct types known.
+func pointIn(s *tokenmodel.Schema, st tokenmodel.State) Marking {
 	t := stateType(&st)
 	var v any
 	if st.IsToken() {
@@ -32,7 +37,7 @@ func Point(st tokenmodel.State) Marking {
 		}
 	}
 	if v == nil || (!t.isMap && isZero(v)) {
-		v = t.zeroValue()
+		v = t.zeroValue(s)
 	}
 	if v == nil {
 		return Unit()
@@ -65,7 +70,7 @@ func InitialMarking(net *Net) (Marking, error) {
 	m := Unit()
 	for _, st := range net.Schema.States {
 		var err error
-		if m, err = Tensor(m, Point(st)); err != nil {
+		if m, err = Tensor(m, pointIn(net.Schema, st)); err != nil {
 			return nil, err
 		}
 	}

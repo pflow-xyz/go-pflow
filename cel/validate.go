@@ -25,6 +25,8 @@ const (
 	InsufficientTokens Kind = "insufficient_tokens"
 	Inhibited          Kind = "inhibited"
 	CapacityExceeded   Kind = "capacity_exceeded"
+	// Access.
+	Unauthorized Kind = "unauthorized"
 	// (b) the guard.
 	GuardUntranslatable Kind = "guard_untranslatable"
 	GuardError          Kind = "guard_error"
@@ -61,7 +63,8 @@ func (v *Violation) Error() string {
 // ValidateFiring decides whether firing transition with bindings takes
 // marking in to marking out. It returns nil when the firing is valid and
 // otherwise the first *Violation, checking in this order: the proposal is
-// well formed; (a) the transition is enabled; (b) its guard holds; (c) out
+// well formed; (a) the transition is enabled; the caller passes its access
+// modifier (else Unauthorized); (b) its guard holds; (c) out
 // is in plus the transition's effect.
 //
 // It computes the expected output only to compare it: the proposal carries
@@ -119,6 +122,17 @@ func propose(net *Net, in Marking, transition string, b Bindings) (Marking, *Vio
 			return nil, &Violation{Kind: BindingShadows, Place: name}
 		}
 	}
+	action := s.ActionByID(transition)
+	for _, d := range action.Bindings {
+		bv, ok := binds[d.Name]
+		if !ok {
+			return nil, &Violation{Kind: MissingBinding, Place: d.Name,
+				Detail: fmt.Sprintf("declared %s binding of %s", d.Source, transition)}
+		}
+		if err := checkValue(s, &valueType{name: d.Type}, bv); err != "" {
+			return nil, &Violation{Kind: MalformedBindings, Place: d.Name, Detail: err}
+		}
+	}
 	mk := Canonical(net, inN)
 
 	// (a) Enablement: every token arc in, in arc order, then capacities.
@@ -156,15 +170,35 @@ func propose(net *Net, in Marking, transition string, b Bindings) (Marking, *Vio
 			continue
 		}
 		after := mk[st.ID].(int64) + delta[st.ID]
-		if c := net.Capacity[st.ID]; c > 0 && after > c {
+		c, ok := net.Capacity[st.ID]
+		if !ok {
+			c = st.Capacity
+		}
+		if c > 0 && after > c {
 			return nil, &Violation{Kind: CapacityExceeded, Place: st.ID,
 				Detail: fmt.Sprintf("would hold %d, capacity %d", after, c)}
 		}
 	}
 
-	// (b) The guard, in CEL, over the input marking and the bindings.
-	if v := checkGuard(net, mk, transition, binds); v != nil {
-		return nil, v
+	// Access, then (b) the guard, in CEL, over the input marking and the
+	// bindings.
+	acc, err := accessGuard(s, action)
+	if err != nil {
+		return nil, &Violation{Kind: GuardUntranslatable, Place: transition, Detail: err.Error()}
+	}
+	if acc != nil {
+		if v := checkNode(s, acc, mk, binds, transition, Unauthorized); v != nil {
+			return nil, v
+		}
+	}
+	g, err := actionGuard(s, action)
+	if err != nil {
+		return nil, &Violation{Kind: GuardUntranslatable, Place: transition, Detail: err.Error()}
+	}
+	if g != nil {
+		if v := checkNode(s, g, mk, binds, transition, GuardFalse); v != nil {
+			return nil, v
+		}
 	}
 
 	// (c) The effect: inputs, then outputs, in arc order, as a contract
@@ -190,7 +224,11 @@ func propose(net *Net, in Marking, transition string, b Bindings) (Marking, *Vio
 			if st == nil || st.IsToken() {
 				continue
 			}
-			if v := applyDataArc(next, st, arc, binds, pass); v != nil {
+			apply := applyDataArc
+			if arc.Batch {
+				apply = applyBatchArc
+			}
+			if v := apply(s, next, st, arc, binds, pass); v != nil {
 				return nil, v
 			}
 		}
@@ -198,10 +236,92 @@ func propose(net *Net, in Marking, transition string, b Bindings) (Marking, *Vio
 	return Canonical(net, next), nil
 }
 
+// arcValueName is the value an arc carries: Arc.Value or, when it names
+// none, the default for the place's value type, as every contract backend
+// reads a value-less arc: "to" into an address place, "isApproved" (when
+// the transaction binds it, else the literal "true") into a bool place, and
+// "amount" otherwise.
+func arcValueName(s *tokenmodel.Schema, arc tokenmodel.Arc, binds map[string]any) string {
+	if arc.Value != "" {
+		return arc.Value
+	}
+	st := s.StateByID(arc.Target)
+	if st == nil {
+		st = s.StateByID(arc.Source)
+	}
+	if st != nil {
+		switch classOf(s, stateType(st).leaf().name) {
+		case leafAddress:
+			return "to"
+		case leafBool:
+			if _, ok := binds["isApproved"]; ok {
+				return "isApproved"
+			}
+			return "true"
+		}
+	}
+	return "amount"
+}
+
+// arcLiteral reads a literal arc value: an integer, true or false.
+func arcLiteral(v string) (any, bool) {
+	switch v {
+	case "true":
+		return true, true
+	case "false":
+		return false, true
+	}
+	if n, err := strconv.ParseInt(v, 10, 64); err == nil {
+		return n, true
+	}
+	return nil, false
+}
+
+// applyBatchArc applies a batch arc once per element of its array bindings
+// (among its keys and value), scalar bindings repeated.
+func applyBatchArc(s *tokenmodel.Schema, m Marking, st *tokenmodel.State, arc tokenmodel.Arc, binds map[string]any, output bool) *Violation {
+	vname := arcValueName(s, arc, binds)
+	names := append([]string{}, arc.Keys...)
+	if _, lit := arcLiteral(vname); !lit {
+		names = append(names, vname)
+	}
+	n, first := -1, ""
+	for _, name := range names {
+		a, ok := binds[name].([]any)
+		if !ok {
+			continue
+		}
+		if n < 0 {
+			n, first = len(a), name
+		} else if len(a) != n {
+			return &Violation{Kind: MalformedBindings, Place: name,
+				Detail: fmt.Sprintf("%d elements, %s has %d", len(a), first, n)}
+		}
+	}
+	if n < 0 {
+		return applyDataArc(s, m, st, arc, binds, output)
+	}
+	for i := 0; i < n; i++ {
+		b := make(map[string]any, len(binds))
+		for k, v := range binds {
+			b[k] = v
+		}
+		for _, name := range names {
+			if a, ok := binds[name].([]any); ok {
+				b[name] = a[i]
+			}
+		}
+		if v := applyDataArc(s, m, st, arc, b, output); v != nil {
+			return v
+		}
+	}
+	return nil
+}
+
 // applyDataArc moves an arc's value into (output) or out of (input) a data
 // place: added or subtracted for a numeric value type, assigned (output) or
 // cleared (input) for the others.
-func applyDataArc(m Marking, st *tokenmodel.State, arc tokenmodel.Arc, binds map[string]any, output bool) *Violation {
+func applyDataArc(s *tokenmodel.Schema, m Marking, st *tokenmodel.State, arc tokenmodel.Arc, binds map[string]any, output bool) *Violation {
 	t := stateType(st)
 	if len(arc.Keys) != t.depth() {
 		return &Violation{Kind: UnsupportedArc, Place: st.ID,
@@ -234,19 +354,15 @@ func applyDataArc(m Marking, st *tokenmodel.State, arc tokenmodel.Arc, binds map
 		lvl = lvl.elem
 	}
 	leaf := t.leaf()
-	class := classOf(leaf.name)
+	class := classOf(s, leaf.name)
 
-	// The value the arc carries: a literal integer, or a binding.
-	vname := arc.Value
-	if vname == "" {
-		vname = "amount"
+	// The value the arc carries: a literal, or a binding.
+	vname := arcValueName(s, arc, binds)
+	value, have := arcLiteral(vname)
+	if !have {
+		value, have = binds[vname]
 	}
-	var value any
-	if n, err := strconv.ParseInt(vname, 10, 64); err == nil {
-		value = n
-	} else if bv, ok := binds[vname]; ok {
-		value = bv
-	} else if class == leafUnsigned || class == leafSigned || output {
+	if !have && (numeric(class) || output) {
 		return &Violation{Kind: MissingBinding, Place: vname, Detail: "the value of an arc on " + st.ID}
 	}
 
@@ -272,8 +388,7 @@ func applyDataArc(m Marking, st *tokenmodel.State, arc tokenmodel.Arc, binds map
 	} else {
 		parent, key = m, st.ID
 	}
-	switch class {
-	case leafUnsigned, leafSigned:
+	if numeric(class) {
 		n, ok := value.(int64)
 		if !ok {
 			return &Violation{Kind: MalformedBindings, Place: vname, Detail: "an amount must be an integer"}
@@ -299,19 +414,19 @@ func applyDataArc(m Marking, st *tokenmodel.State, arc tokenmodel.Arc, binds map
 				Detail: fmt.Sprintf("%d - %d", cur, n)}
 		}
 		parent[key] = r
-	default:
-		if !output {
-			delete(parent, key)
-			if len(path) == 0 {
-				m[st.ID] = leaf.zeroValue()
-			}
-			return nil
-		}
-		if err := checkValue(leaf, value); err != "" {
-			return &Violation{Kind: MalformedBindings, Place: vname, Detail: err}
-		}
-		parent[key] = deepCopy(value)
+		return nil
 	}
+	if !output {
+		delete(parent, key)
+		if len(path) == 0 {
+			m[st.ID] = leaf.zeroValue(s)
+		}
+		return nil
+	}
+	if err := checkValue(s, leaf, value); err != "" {
+		return &Violation{Kind: MalformedBindings, Place: vname, Detail: err}
+	}
+	parent[key] = canonical(deepCopy(value))
 	return nil
 }
 

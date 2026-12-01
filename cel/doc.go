@@ -9,6 +9,8 @@
 //	(a) the input marking enables the transition: every normal or read arc
 //	    from a token place finds at least its weight, no inhibitor arc finds
 //	    its weight, and no token place ends above its capacity;
+//	    the caller passes the transition's access modifier (onlyOwner,
+//	    onlyRole(R)), else the violation is Unauthorized;
 //	(b) the transition's guard, translated to CEL by GuardToCEL, evaluates to
 //	    true over the input marking and the bindings;
 //	(c) the proposed output marking equals the input marking plus the

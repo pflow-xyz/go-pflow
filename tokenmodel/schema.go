@@ -36,6 +36,10 @@ type State struct {
 
 	// Exported states are bound across schemas via external bindings.
 	Exported bool `json:"exported,omitempty"`
+
+	// Capacity bounds a token state: no firing may leave it holding more.
+	// Zero is unbounded. Wire-compatible with pflow-rs's State.capacity.
+	Capacity int64 `json:"capacity,omitempty"`
 }
 
 // IsToken returns true if this is a token-counting state.
@@ -80,6 +84,61 @@ type Action struct {
 	// e.g., {"from": "sender"} if event uses "from" but action uses "sender".
 	// If empty, event parameter names are used directly.
 	EventBindings map[string]string `json:"event_bindings,omitempty"`
+
+	// Access is who may fire the action, as an OpenZeppelin modifier:
+	// "onlyOwner" (the caller is the owner place) or "onlyRole(R)"
+	// (hasRole(R, caller)). Empty: anyone. See pflow-rs docs/standards.md.
+	Access string `json:"access,omitempty"`
+
+	// Bindings are values the transaction carries from outside the net
+	// (the clock, a view, a signature check, a callback's answer), read by
+	// the guard by name.
+	Bindings []Binding `json:"bindings,omitempty"`
+}
+
+// Binding is a typed value a transaction supplies from outside the net.
+// Source is "clock", "view", "signature", "callback" or "verifier"; Call
+// says what the value is, in the standard's own terms.
+type Binding struct {
+	Name   string `json:"name"`
+	Type   string `json:"type"`
+	Source string `json:"source"`
+	Call   string `json:"call,omitempty"`
+}
+
+// Role is an access-control role: its name for guards, its bytes32 id
+// ("0x" and 64 hex digits) and the name of the role that administers it
+// (empty: DEFAULT_ADMIN_ROLE).
+type Role struct {
+	Name  string `json:"name"`
+	ID    string `json:"id"`
+	Admin string `json:"admin,omitempty"`
+}
+
+// StructType is a struct value type a state may hold; its zero value has
+// every field at its type's zero.
+type StructType struct {
+	Name   string  `json:"name"`
+	Fields []Field `json:"fields"`
+}
+
+// Field is one field of a StructType.
+type Field struct {
+	Name string `json:"name"`
+	Type string `json:"type"`
+}
+
+// Param is a deployment parameter a state's initial value names as "$name".
+type Param struct {
+	Name string `json:"name"`
+	Type string `json:"type"`
+}
+
+// ErrorDecl is a custom error a backend reverts with.
+type ErrorDecl struct {
+	ID         string           `json:"id"`
+	Signature  string           `json:"signature"`
+	Parameters []EventParameter `json:"parameters"`
 }
 
 // Arc connects states and actions, defining state transformation flow.
@@ -94,6 +153,9 @@ type Arc struct {
 	Value  string   `json:"value,omitempty"`  // for DataState: binding name for value (default: "amount")
 	Weight int      `json:"weight,omitempty"` // for TokenState: tokens moved/tested (0 = 1)
 	Type   ArcType  `json:"type,omitempty"`   // for TokenState: normal (""), "inhibitor" or "read"
+	// Batch: the arc applies once per element of its array bindings
+	// (ids, values), scalar bindings repeated.
+	Batch bool `json:"batch,omitempty"`
 }
 
 // ArcType discriminates normal, inhibitor and read arcs. Wire-compatible with
@@ -164,6 +226,31 @@ type Schema struct {
 	Arcs        []Arc        `json:"arcs"`
 	Constraints []Constraint `json:"constraints,omitempty"`
 	Events      []Event      `json:"events,omitempty"` // Ethereum events for sync
+
+	Errors  []ErrorDecl  `json:"errors,omitempty"`  // custom errors
+	Types   []StructType `json:"types,omitempty"`   // struct value types
+	Roles   []Role       `json:"roles,omitempty"`   // access-control roles
+	Genesis []Param      `json:"genesis,omitempty"` // deployment parameters
+}
+
+// StructType returns the declared struct type with this name, or nil.
+func (s *Schema) StructType(name string) *StructType {
+	for i := range s.Types {
+		if s.Types[i].Name == name {
+			return &s.Types[i]
+		}
+	}
+	return nil
+}
+
+// RoleByName returns the declared role with this name, or nil.
+func (s *Schema) RoleByName(name string) *Role {
+	for i := range s.Roles {
+		if s.Roles[i].Name == name {
+			return &s.Roles[i]
+		}
+	}
+	return nil
 }
 
 // NewSchema creates a new empty schema.

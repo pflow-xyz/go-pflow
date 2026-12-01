@@ -113,14 +113,35 @@ to special-case.
   `map[K]V` a JSON object (integer keys as canonical decimal strings, which
   become CEL `int` keys). Absent places and entries are zero; comparison is
   on the canonical form, which drops zero entries.
-- **Arcs on data places** follow the contract backends, not go-pflow's
-  `tokenmodel.Runtime`: a numeric value is subtracted (input) or added
-  (output); an address, bool, string or struct value is cleared (input) or
-  assigned (output). An arc's value is a binding (default `amount`) or an
-  integer literal (`"1"`). An arc with no keys on a scalar place applies to
-  the scalar (`mint → totalSupply`), where `Runtime` does nothing. Inputs
-  apply before outputs, each in arc order, and an unsigned place that would
-  go below zero is `underflow`.
+- **Arcs on data places** follow the contract backends (and pflow-rs's
+  `pflow_tokenmodel::Runtime`, which shares pflow-cel's firing core), not
+  go-pflow's `tokenmodel.Runtime`: a numeric value is subtracted (input) or
+  added (output); an address, bytes32, bool, string or struct value is
+  cleared (input) or assigned (output). An arc's value is a binding or a
+  literal (an integer, `true`, `false`); an arc with none carries `to` into
+  an address place, `isApproved` (or `true` when unbound) into a bool place,
+  and `amount` otherwise. An arc with no keys on a scalar place applies to
+  the scalar (`mint → totalSupply`), where `Runtime` does nothing. A batch
+  arc (`"batch": true`) applies once per element of its array bindings.
+  Inputs apply before outputs, each in arc order, and an unsigned place that
+  would go below zero is `underflow`.
+- **Access** (`"access": "onlyOwner"` or `"onlyRole(R)"` on an action) is
+  checked after enablement and before the guard, as its own CEL conjunct
+  (`ActionAccessCEL`; `access_cel` in the vectors): `caller == owner`, or
+  `roles[R][caller]` with zero-default reads. A caller who fails it is
+  `unauthorized`. In guards, `hasRole(r, a)` is `roles[r][a]`,
+  `getRoleAdmin(r)` is `roleAdmin[r]`, and a declared role's name is its
+  bytes32 id as a string literal (`cel/acl.go`).
+- **Declared bindings** (an action's `bindings`: `now`, `maxWithdraw`,
+  `signatureValid`, `receiverAccepted`, …) are values the transaction
+  carries from outside the net: a missing one is `missing_binding`, one of
+  the wrong type `malformed_bindings`. The validator checks the firing
+  against the value; it cannot recompute it.
+- **Struct types** (a schema's `types`) have a zero value: a missing key
+  reads as `{"total": 0, "start": 0, …}` (every field, in declaration
+  order), and a stored struct missing a field reads that field's zero.
+- **Capacity** is a token state's `capacity` (a `Net`'s `Capacity` map
+  still works and wins).
 - **Guards** translate operator for operator, fully parenthesized. `len` is
   CEL's `size`. A float literal, a function CEL has not got (`sum`, or
   contract code such as ERC-5725's `vestedAmount`), or a CEL reserved word is
@@ -136,12 +157,19 @@ to special-case.
 `cel/testdata/conformance.json` here and
 `crates/pflow-cel/testdata/conformance.json` in pflow-rs are the same bytes; each repo's
 test suite pins its sha256, so a change in one fails both until the copies
-and both pins agree. It holds the nets (every `erc::all()` schema, plus a
-token net with weights, a read arc, an inhibitor and capacities, and a data
-net with arithmetic, comparison, string and bool guards), the CEL text of
-every guard (which both implementations must write byte for byte), every
-net's initial marking, and 74 proposed firings with hand-written verdicts,
-tampered outputs among them.
+and both pins agree. Version 2 holds the nets (pflow-rs's frozen
+`erc::all()` schemas, its canonical standards `pflow/*` from
+`standards::all()`, a token net with weights, a read arc, an inhibitor and
+capacities, and a data net with arithmetic, comparison, string and bool
+guards), the CEL text of every guard and access conjunct (which both
+implementations must write byte for byte), every net's initial marking, and
+415 proposed firings, each naming its transition's element id
+(`transition_id`): the 74 hand-written ones of version 1 (one,
+`erc721-go-pflow-mint`, now valid under the value-less-arc rule) and the
+standards' vectors, generated in pflow-rs from seeded walks (owner, member
+and stranger callers for every access-guarded action, missing and adverse
+declared bindings, tampered outputs, int64 boundary cases). See pflow-rs
+`docs/standards.md`.
 
 The file is generated in pflow-rs (`make cel-vectors`, from
 `crates/pflow-cel/examples/gen_conformance.rs`, whose ERC nets are its
@@ -166,8 +194,8 @@ pflow-rs, where `pflow-cel` is behind the umbrella crate's `cel` feature.
   (`operators[owners[tokenId]][caller]` grows quickly). cel-go's optional
   syntax (`m[?k].orValue(0)`) is shorter but cel-rust lacks it.
 - Address strings are compared as written; nothing normalizes case.
-- Struct-valued maps (`VestingSchedule`) have no known zero, so reading a
-  missing key is a guard error rather than a zero struct.
+- An undeclared struct type (bitwrap's `VestingSchedule` in the frozen ERC
+  schemas) still has no known zero; the canonical standards declare theirs.
 - `cel/go.mod` requires go-pflow through `replace github.com/pflow-xyz/go-pflow => ../`.
   Before the module is tagged (`cel/v0.1.0`), that replace has to become a
   require of a released go-pflow version.
