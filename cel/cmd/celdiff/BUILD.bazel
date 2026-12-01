@@ -1,0 +1,15 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "celdiff_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/pflow-xyz/go-pflow/cel/cmd/celdiff",
+    visibility = ["//visibility:private"],
+    deps = ["//cel"],
+)
+
+go_binary(
+    name = "celdiff",
+    embed = [":celdiff_lib"],
+    visibility = ["//visibility:public"],
+)
