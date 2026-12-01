@@ -5,8 +5,8 @@
 //	vectorsplit -in conformance.json pflow/ERC20=out/pflow_ERC20.json ...
 //
 // A slice holds the file's version, that one net, and the guards, initial
-// markings and firings whose "net" is that net, each entry's bytes kept as
-// they were. Nothing else goes in (not the file's "about"), so a slice changes
+// markings, firings, invariants and traces whose "net" is that net, each
+// entry's bytes kept as they were. Nothing else goes in (not the file's "about"), so a slice changes
 // only when its own net's vectors do, and Bazel re-runs only that net's test.
 //
 // It fails unless the nets named on the command line are exactly the nets in

@@ -9,8 +9,10 @@ import (
 )
 
 // sections are the conformance file's per-net arrays, in the order a slice
-// writes them.
-var sections = []string{"guards", "initial_markings", "firings"}
+// writes them (pflow-rs's conformance_split has the same five). A slice of a
+// version 5 file has the last two empty. trace_bounds is the file's, not a
+// net's, and goes in no slice.
+var sections = []string{"guards", "initial_markings", "firings", "invariants", "traces"}
 
 // Split returns, for each of nets, that net's slice of the conformance file
 // data. nets must be exactly the nets the file declares.
