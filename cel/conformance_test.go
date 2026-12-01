@@ -31,8 +31,8 @@ import (
 // reachability graph of each net, every step's verdict and marking from
 // pflow-rs's firing rule), invariants (the net's P-invariants, derived from
 // its arcs, asserted after every step) and trace_bounds (the domains and
-// bounds the graphs were explored with). See pflow-rs docs/conformance-v6.md.
-const conformanceSHA256 = "f98e566d9595e7a8d631c5a49a31dd207d73aa6df882a226ff4e415339cfde47"
+// bounds the graphs were explored with; a per-net slice carries that net's share). See pflow-rs docs/conformance-v6.md.
+const conformanceSHA256 = "6b276b4b42dba30fae6e6e90dd75993dd3f214cbb8acec53c393c327a7d52f8d"
 
 // The vector checks themselves are in conformance_vectors_test.go: this file
 // holds only the pin and the whole-file checks, so a new pin does not touch

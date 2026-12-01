@@ -8,7 +8,7 @@ stage-expansion and schedules landing in the engine.
 ## Unreleased
 
 - **`cel`: conformance v6, the net is the oracle** (byte-identical with
-  pflow-rs; sha256 `f98e566d...cfde47`). The file gains `traces` (bounded
+  pflow-rs; sha256 `6b276b4b...d52f8d`). The file gains `traces` (bounded
   reachability paths, each step's verdict and marking from the net's firing
   rule), `invariants` (P-invariants asserted after every step) and
   `trace_bounds`; the v5 sections are unchanged. New `TestConformanceTraces`
