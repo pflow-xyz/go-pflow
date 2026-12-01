@@ -94,6 +94,52 @@ type Action struct {
 	// (the clock, a view, a signature check, a callback's answer), read by
 	// the guard by name.
 	Bindings []Binding `json:"bindings,omitempty"`
+
+	// Errors maps a guard clause (the 1-based top-level && conjunct, as
+	// written) to the custom error the standard mandates for it
+	// (OpenZeppelin's ERC20InsufficientBalance): a refused firing names the
+	// error of the first clause that does not hold. See pflow-rs
+	// docs/standards.md.
+	Errors []ClauseError `json:"errors,omitempty"`
+
+	// Emits are events emitted after EventID, each when its condition
+	// holds (EIP-5192's Locked on a mint that locks).
+	Emits []Emit `json:"emits,omitempty"`
+}
+
+// ClauseError is a guard clause's custom error: the declared error and its
+// arguments, guard expressions over the input marking and the bindings.
+type ClauseError struct {
+	Clause int      `json:"clause"`
+	Error  string   `json:"error"`
+	Args   []string `json:"args,omitempty"`
+}
+
+// Emit is an event emission: the event, an expression per parameter, and
+// an optional condition (empty: always).
+type Emit struct {
+	Event    string            `json:"event"`
+	Bindings map[string]string `json:"bindings,omitempty"`
+	When     string            `json:"when,omitempty"`
+}
+
+// View is a declared read-only function: a constant from a genesis
+// parameter ("$name"), or OpenZeppelin's tokenURI rule
+// "concat($baseURI, tokenId)"; Require must hold, else it reverts with
+// Error.
+type View struct {
+	Name    string       `json:"name"`
+	Params  []Param      `json:"params,omitempty"`
+	Returns string       `json:"returns"`
+	Value   string       `json:"value"`
+	Require string       `json:"require,omitempty"`
+	Error   *ClauseError `json:"error,omitempty"`
+}
+
+// Interface is an ERC-165 interface supportsInterface reports.
+type Interface struct {
+	Name string `json:"name"`
+	ID   string `json:"id"`
 }
 
 // Binding is a typed value a transaction supplies from outside the net.
@@ -231,6 +277,10 @@ type Schema struct {
 	Types   []StructType `json:"types,omitempty"`   // struct value types
 	Roles   []Role       `json:"roles,omitempty"`   // access-control roles
 	Genesis []Param      `json:"genesis,omitempty"` // deployment parameters
+
+	GenesisEvents []Emit      `json:"genesis_events,omitempty"` // events the deployment emits
+	Views         []View      `json:"views,omitempty"`          // declared read-only functions
+	Interfaces    []Interface `json:"interfaces,omitempty"`     // ERC-165 interfaces
 }
 
 // StructType returns the declared struct type with this name, or nil.
