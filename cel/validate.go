@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/pflow-xyz/go-pflow/tokenmodel"
+	"github.com/pflow-xyz/go-pflow/tokenmodel/guard"
 )
 
 // Kind names the rule a proposed firing breaks. The strings are the ones
@@ -42,10 +43,18 @@ const (
 // Violation is why a proposed firing is not valid. Place names the place
 // (or, for a binding kind, the binding) the rule failed at, when there is
 // one; Detail is for people and differs between implementations.
+//
+// CustomError is the custom error the standard mandates for the refusal, when it
+// has one, as every contract backend reverts: for Unauthorized,
+// OpenZeppelin's OwnableUnauthorizedAccount or
+// AccessControlUnauthorizedAccount (when the schema declares it); for
+// GuardFalse, the Action.Errors entry of the first guard clause (top-level
+// && conjunct, in order) that does not hold. Empty otherwise.
 type Violation struct {
-	Kind   Kind
-	Place  string
-	Detail string
+	Kind        Kind
+	Place       string
+	Detail      string
+	CustomError string
 }
 
 func (v *Violation) Error() string {
@@ -188,6 +197,9 @@ func propose(net *Net, in Marking, transition string, b Bindings) (Marking, *Vio
 	}
 	if acc != nil {
 		if v := checkNode(s, acc, mk, binds, transition, Unauthorized); v != nil {
+			if v.Kind == Unauthorized {
+				v.CustomError = accessError(s, action)
+			}
 			return nil, v
 		}
 	}
@@ -197,6 +209,9 @@ func propose(net *Net, in Marking, transition string, b Bindings) (Marking, *Vio
 	}
 	if g != nil {
 		if v := checkNode(s, g, mk, binds, transition, GuardFalse); v != nil {
+			if v.Kind == GuardFalse {
+				v.CustomError = clauseError(s, action, g, mk, binds)
+			}
 			return nil, v
 		}
 	}
@@ -468,4 +483,59 @@ func show(v any) string {
 		return "nothing"
 	}
 	return fmt.Sprintf("%v", v)
+}
+
+// accessError is the custom error a refused access modifier reverts with,
+// when the schema declares OpenZeppelin's.
+func accessError(s *tokenmodel.Schema, a *tokenmodel.Action) string {
+	var e string
+	switch {
+	case a.Access == "onlyOwner":
+		e = "OwnableUnauthorizedAccount"
+	case strings.HasPrefix(a.Access, "onlyRole("):
+		e = "AccessControlUnauthorizedAccount"
+	default:
+		return ""
+	}
+	for _, d := range s.Errors {
+		if d.ID == e {
+			return e
+		}
+	}
+	return ""
+}
+
+// conjuncts are a guard's top-level && conjuncts, in order.
+func conjuncts(n guard.Node) []guard.Node {
+	if b, ok := n.(*guard.BinaryOp); ok && b.Op == "&&" {
+		return append(conjuncts(b.Left), conjuncts(b.Right)...)
+	}
+	return []guard.Node{n}
+}
+
+// FailingClause is the first clause (1-based top-level && conjunct of the
+// desugared guard, in order) that does not evaluate to true in CEL; 0 when
+// every clause holds.
+func FailingClause(s *tokenmodel.Schema, g guard.Node, m Marking, binds map[string]any) int {
+	for i, c := range conjuncts(g) {
+		if checkNode(s, c, m, binds, "", GuardFalse) != nil {
+			return i + 1
+		}
+	}
+	return 0
+}
+
+// clauseError is the custom error of the first failing clause, if the
+// action maps one.
+func clauseError(s *tokenmodel.Schema, a *tokenmodel.Action, g guard.Node, m Marking, binds map[string]any) string {
+	if len(a.Errors) == 0 {
+		return ""
+	}
+	n := FailingClause(s, g, m, binds)
+	for _, e := range a.Errors {
+		if e.Clause == n {
+			return e.Error
+		}
+	}
+	return ""
 }

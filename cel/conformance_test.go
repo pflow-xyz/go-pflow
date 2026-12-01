@@ -14,8 +14,10 @@ import (
 // (cargo run --release -p pflow-cel --example gen_conformance) and copied
 // here. Version 2 adds pflow-rs's canonical standards (pflow/*: access
 // modifiers, declared bindings, struct types, batch arcs), each guard's
-// access_cel, and each vector's transition_id.
-const conformanceSHA256 = "1679ab4f3287e9bc334b82c60265991f6947e81b27220f92de795bc018369e1b"
+// access_cel, and each vector's transition_id. Version 3 adds each refusal's
+// error (the custom error the standard mandates: the access modifier's, or
+// the first failing guard clause's) and the standards v2.1 nets.
+const conformanceSHA256 = "fc1d22bcbb51fc06a595ab0e7a4ae7cfcfad1f91cab136bed9242dbab7d01418"
 
 // The vector checks themselves are in conformance_vectors_test.go: this file
 // holds only the pin and the whole-file checks, so a new pin does not touch
@@ -40,8 +42,8 @@ func TestConformanceCoverage(t *testing.T) {
 		t.Skip("a per-net slice; the floor is for the whole file")
 	}
 	v := loadVectors(t)
-	if v.Version != 2 {
-		t.Fatalf("conformance.json version %d, want 2", v.Version)
+	if v.Version != 3 {
+		t.Fatalf("conformance.json version %d, want 3", v.Version)
 	}
 	if len(v.Guards) < 150 {
 		t.Fatalf("too few guards: %d", len(v.Guards))

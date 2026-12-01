@@ -43,6 +43,7 @@ type vectors struct {
 			Valid     bool   `json:"valid"`
 			Violation string `json:"violation"`
 			At        string `json:"at"`
+			Error     string `json:"error"`
 		} `json:"expect"`
 	} `json:"firings"`
 }
@@ -123,8 +124,8 @@ func TestConformanceSlice(t *testing.T) {
 
 func TestConformanceGuardsByteForByte(t *testing.T) {
 	v := loadVectors(t)
-	if v.Version != 2 {
-		t.Fatalf("conformance vectors version %d, want 2", v.Version)
+	if v.Version != 3 {
+		t.Fatalf("conformance vectors version %d, want 3", v.Version)
 	}
 	for _, g := range v.Guards {
 		if want := g.Net + "#transition:" + g.Transition; g.TransitionID != want {
@@ -190,9 +191,13 @@ func TestConformanceFirings(t *testing.T) {
 		var vi *Violation
 		switch {
 		case x.Expect.Valid && err == nil:
-		case !x.Expect.Valid && errors.As(err, &vi) && string(vi.Kind) == x.Expect.Violation && vi.Place == x.Expect.At:
+		case !x.Expect.Valid && errors.As(err, &vi) && string(vi.Kind) == x.Expect.Violation && vi.Place == x.Expect.At && vi.CustomError == x.Expect.Error:
 		default:
-			t.Errorf("%s: want %+v, got %v", x.Name, x.Expect, err)
+			if errors.As(err, &vi) {
+				t.Errorf("%s: want %+v, got %v (error %q)", x.Name, x.Expect, err, vi.CustomError)
+			} else {
+				t.Errorf("%s: want %+v, got %v", x.Name, x.Expect, err)
+			}
 		}
 	}
 }
