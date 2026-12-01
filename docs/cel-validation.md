@@ -171,6 +171,20 @@ and stranger callers for every access-guarded action, missing and adverse
 declared bindings, tampered outputs, int64 boundary cases). See pflow-rs
 `docs/standards.md`.
 
+Version 6 (the net is the oracle) keeps all of that unchanged and adds three
+sections: `traces` (166 paths from each net's genesis marking through its
+bounded reachability graph, 1,484 steps, each step the verdict the net's firing
+rule gives from the marking the steps before it left, valid steps carrying the
+whole marking after), `invariants` (the net's P-invariants, derived from its
+arcs: `sum` of every numeric leaf of a place, or `count` of the non-zero
+entries of an address register) and `trace_bounds` (the domains and bounds the
+graphs were explored with). `TestConformanceTraces` replays every trace through
+`ProposeFiring` / `ValidateFiring` from the carried marking, refused steps
+included (a step marked `not_a_call` is still run: the validator is not a
+contract call); `TestConformanceInvariants` asserts every invariant at genesis
+and after every step, on the markings this package proposes. The design is
+pflow-rs `docs/conformance-v6.md`.
+
 The file is generated in pflow-rs (`make cel-vectors`, from
 `crates/pflow-cel/examples/gen_conformance.rs`, whose ERC nets are its
 `erc::all()`, held to the JSON this repo's schemas marshal) and copied here;

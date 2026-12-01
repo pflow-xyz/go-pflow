@@ -25,8 +25,11 @@ Repos: **pflow-rs** (standards, pflow-solidity, pflow-cel), **go-pflow**
   standards + 12 legacy nets), e.g. `//cel:conformance_pflow_ERC20`,
   `//cel:conformance_go_pflow_ERC20Token`. The genrule `:conformance_vectors`
   runs `//cel/internal/vectorsplit` to cut the file into one slice per net
-  (version, the net, its guards / initial markings / firings, bytes kept as
-  they were; never `about`). Each target reads only its slice
+  (version, the net, its guards / initial markings / firings / invariants /
+  traces, and the net's own `trace_bounds` (the shared domains, that net's
+  graphs and refuted invariants); never `about`. Written as pflow-rs's
+  `conformance_split` writes them, byte for byte, so one trace edit moves one
+  slice). Each target reads only its slice
   (`CEL_CONFORMANCE_VECTORS`), and its only test source is
   `conformance_vectors_test.go`; the pin lives in another file. Measured: an
   edit to one pflow/ERC20 firing gives `Executed 1 out of 26 tests`.

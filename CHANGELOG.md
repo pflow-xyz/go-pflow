@@ -7,6 +7,14 @@ stage-expansion and schedules landing in the engine.
 
 ## Unreleased
 
+- **`cel`: conformance v6, the net is the oracle** (byte-identical with
+  pflow-rs; sha256 `6b276b4b...d52f8d`). The file gains `traces` (bounded
+  reachability paths, each step's verdict and marking from the net's firing
+  rule), `invariants` (P-invariants asserted after every step) and
+  `trace_bounds`; the v5 sections are unchanged. New `TestConformanceTraces`
+  and `TestConformanceInvariants`; `cel/internal/vectorsplit` slices carry
+  `invariants` and `traces` per net, so each `//cel:conformance_<net>` target
+  replays its own net's traces.
 - **`examples/erc`: the ERC models fixed** (faults the pflow-rs contract
   backends found; pflow-rs's canonical list carries the same fixes). The
   schemas change, so their CIDs and generated Solidity change; the cel

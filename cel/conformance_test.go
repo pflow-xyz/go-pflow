@@ -26,7 +26,13 @@ import (
 // both fail; the error is still the first failing clause in guard order, the
 // guard before the effect. A binding turned against a transition has its
 // view bindings computed again (two v4 vectors move).
-const conformanceSHA256 = "cc41a9b3041963527ee4cea6f77bf178ecd91ac5069608906b3ecd7db15ee379"
+// Version 6 (the net is the oracle): the v5 firings, guards and initial
+// markings are unchanged; the file gains traces (paths through the bounded
+// reachability graph of each net, every step's verdict and marking from
+// pflow-rs's firing rule), invariants (the net's P-invariants, derived from
+// its arcs, asserted after every step) and trace_bounds (the domains and
+// bounds the graphs were explored with; a per-net slice carries that net's share). See pflow-rs docs/conformance-v6.md.
+const conformanceSHA256 = "6b276b4b42dba30fae6e6e90dd75993dd3f214cbb8acec53c393c327a7d52f8d"
 
 // The vector checks themselves are in conformance_vectors_test.go: this file
 // holds only the pin and the whole-file checks, so a new pin does not touch
@@ -51,13 +57,22 @@ func TestConformanceCoverage(t *testing.T) {
 		t.Skip("a per-net slice; the floor is for the whole file")
 	}
 	v := loadVectors(t)
-	if v.Version != 5 {
-		t.Fatalf("conformance.json version %d, want 5", v.Version)
+	if v.Version != 6 {
+		t.Fatalf("conformance.json version %d, want 6", v.Version)
 	}
 	if len(v.Guards) < 150 {
 		t.Fatalf("too few guards: %d", len(v.Guards))
 	}
 	if len(v.Nets) < 26 {
 		t.Fatalf("too few nets: %d", len(v.Nets))
+	}
+	if len(v.Traces) < 150 {
+		t.Fatalf("too few traces: %d", len(v.Traces))
+	}
+	if len(v.Invariants) < 15 {
+		t.Fatalf("too few invariants: %d", len(v.Invariants))
+	}
+	if len(v.TraceBounds) == 0 {
+		t.Fatal("no trace_bounds")
 	}
 }
