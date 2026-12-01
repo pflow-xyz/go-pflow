@@ -11,11 +11,10 @@ import (
 )
 
 // Net is what a firing is validated against: a token-model schema (states,
-// actions, arcs, guards; the JSON go-pflow's tokenmodel marshals) and the
-// capacities of its token places, which the schema has no field for.
-//
-// A capacity of zero, or a place absent from Capacity, is unbounded, as in
-// go-pflow's metamodel firing rule.
+// actions, arcs, guards; the JSON go-pflow's tokenmodel marshals) and
+// capacities for its token places. A place's capacity is the one in
+// Capacity, else its State.Capacity; zero is unbounded, as in go-pflow's
+// metamodel firing rule.
 type Net struct {
 	Schema   *tokenmodel.Schema `json:"schema"`
 	Capacity map[string]int64   `json:"capacity,omitempty"`
@@ -149,7 +148,7 @@ func isZero(v any) bool {
 	case bool:
 		return !x
 	case string:
-		return x == "" || x == ZeroAddress
+		return x == "" || x == ZeroAddress || x == ZeroBytes32
 	case map[string]any:
 		for _, e := range x {
 			if !isZero(e) {
@@ -193,7 +192,7 @@ func Canonical(net *Net, m Marking) Marking {
 				c = map[string]any{}
 			}
 		case isZero(c):
-			c = t.zeroValue()
+			c = t.zeroValue(net.Schema)
 		}
 		if c != nil {
 			out[st.ID] = c
@@ -217,7 +216,7 @@ func checkMarking(net *Net, m Marking, side string) (Marking, *Violation) {
 		if err != nil {
 			return nil, &Violation{Kind: MalformedMarking, Place: id, Detail: side + ": " + err.Error()}
 		}
-		if err := checkValue(stateType(st), v); err != "" {
+		if err := checkValue(net.Schema, stateType(st), v); err != "" {
 			return nil, &Violation{Kind: MalformedMarking, Place: id, Detail: side + ": " + err}
 		}
 		out[id] = v
@@ -225,7 +224,7 @@ func checkMarking(net *Net, m Marking, side string) (Marking, *Violation) {
 	return out, nil
 }
 
-func checkValue(t *valueType, v any) string {
+func checkValue(s *tokenmodel.Schema, t *valueType, v any) string {
 	if v == nil {
 		return ""
 	}
@@ -234,19 +233,19 @@ func checkValue(t *valueType, v any) string {
 		if !ok {
 			return fmt.Sprintf("want an object for %s", t.String())
 		}
-		for k, e := range obj {
+		for _, k := range sortedKeys(obj) {
 			if intKeyed(t.key) {
 				if _, ok := parseIntKey(k); !ok {
 					return fmt.Sprintf("key %q is not a canonical integer", k)
 				}
 			}
-			if err := checkValue(t.elem, e); err != "" {
+			if err := checkValue(s, t.elem, obj[k]); err != "" {
 				return fmt.Sprintf("[%s]: %s", k, err)
 			}
 		}
 		return ""
 	}
-	switch classOf(t.name) {
+	switch classOf(s, t.name) {
 	case leafUnsigned:
 		n, ok := v.(int64)
 		if !ok {
@@ -259,13 +258,35 @@ func checkValue(t *valueType, v any) string {
 		if _, ok := v.(int64); !ok {
 			return "want an integer"
 		}
-	case leafAddress, leafString:
+	case leafAddress, leafBytes32, leafString:
 		if _, ok := v.(string); !ok {
 			return "want a string"
 		}
 	case leafBool:
 		if _, ok := v.(bool); !ok {
 			return "want a bool"
+		}
+	case leafStruct:
+		st := s.StructType(t.name)
+		obj, ok := v.(map[string]any)
+		if !ok {
+			return "want an object for struct " + t.name
+		}
+		for _, k := range sortedKeys(obj) {
+			var ft string
+			found := false
+			for _, f := range st.Fields {
+				if f.Name == k {
+					ft, found = f.Type, true
+					break
+				}
+			}
+			if !found {
+				return fmt.Sprintf("struct %s has no field %s", t.name, k)
+			}
+			if err := checkValue(s, parseType(ft), obj[k]); err != "" {
+				return fmt.Sprintf(".%s: %s", k, err)
+			}
 		}
 	}
 	return ""

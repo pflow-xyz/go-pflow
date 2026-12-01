@@ -53,21 +53,44 @@ func GuardToCEL(n guard.Node, s *tokenmodel.Schema) (string, error) {
 	return b.String(), nil
 }
 
-// ActionGuardCEL compiles and translates an action's guard: ("", false, nil)
-// when the action has none.
+// ActionGuardCEL translates an action's guard, desugared (hasRole,
+// getRoleAdmin, role names; see acl.go): ("", false, nil) when the action
+// has none.
 func ActionGuardCEL(s *tokenmodel.Schema, actionID string) (string, bool, error) {
 	a := s.ActionByID(actionID)
 	if a == nil {
 		return "", false, fmt.Errorf("no action %q", actionID)
 	}
-	if strings.TrimSpace(a.Guard) == "" {
-		return "", false, nil
-	}
-	c, err := guard.Compile(a.Guard)
+	n, err := actionGuard(s, a)
 	if err != nil {
 		return "", false, untranslatable("%v", err)
 	}
-	text, err := GuardToCEL(c.AST(), s)
+	if n == nil {
+		return "", false, nil
+	}
+	text, err := GuardToCEL(n, s)
+	if err != nil {
+		return "", false, err
+	}
+	return text, true, nil
+}
+
+// ActionAccessCEL translates an action's access modifier as the CEL
+// conjunct it desugars to (onlyOwner: caller == owner; onlyRole(R):
+// roles[R][caller]): ("", false, nil) when anyone may fire it.
+func ActionAccessCEL(s *tokenmodel.Schema, actionID string) (string, bool, error) {
+	a := s.ActionByID(actionID)
+	if a == nil {
+		return "", false, fmt.Errorf("no action %q", actionID)
+	}
+	n, err := accessGuard(s, a)
+	if err != nil {
+		return "", false, untranslatable("%v", err)
+	}
+	if n == nil {
+		return "", false, nil
+	}
+	text, err := GuardToCEL(n, s)
 	if err != nil {
 		return "", false, err
 	}
@@ -108,7 +131,7 @@ func emit(b *strings.Builder, n guard.Node, s *tokenmodel.Schema) error {
 			return err
 		}
 		if t := typeOf(x.Object, s); t != nil && t.isMap {
-			if zero, ok := t.elem.zeroCEL(); ok {
+			if zero, ok := t.elem.zeroCEL(s); ok {
 				b.WriteString("(" + key + " in " + obj + " ? " + obj + "[" + key + "] : " + zero + ")")
 				return nil
 			}
@@ -210,7 +233,8 @@ func quote(v string) (string, error) {
 }
 
 // typeOf is the value type of an expression when the schema says it: a data
-// state named by an identifier, or an index into one; nil otherwise.
+// state named by an identifier, an index into one, or a field of a declared
+// struct; nil otherwise.
 func typeOf(n guard.Node, s *tokenmodel.Schema) *valueType {
 	switch x := n.(type) {
 	case *guard.Identifier:
@@ -220,6 +244,16 @@ func typeOf(n guard.Node, s *tokenmodel.Schema) *valueType {
 	case *guard.IndexExpr:
 		if t := typeOf(x.Object, s); t != nil && t.isMap {
 			return t.elem
+		}
+	case *guard.FieldExpr:
+		if t := typeOf(x.Object, s); t != nil && !t.isMap {
+			if st := s.StructType(t.name); st != nil {
+				for _, f := range st.Fields {
+					if f.Name == x.Field {
+						return parseType(f.Type)
+					}
+				}
+			}
 		}
 	}
 	return nil
