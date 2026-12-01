@@ -40,6 +40,50 @@ Repos: **pflow-rs** (standards, pflow-solidity, pflow-cel), **go-pflow**
   skips it). `make bazel-test` = CI's bazel job (gazelle drift + `//...`).
   Both builds are kept: Go module consumers never see Bazel.
 
+## Part 2, status (2026-12-01)
+
+Built, each in its own repo's `docs/bazel.md`, on branches `feat/bazel`:
+
+- **pflow-rs** (pflow-xyz/pflow-rs#25, merged as 74ba13b). rules_rust 0.75.0, Rust 1.99.1, Bazel
+  7.6.1. `//standards:<std>` slices, `//backends/cel:<std>_conformance`
+  (+ the 12 legacy nets), and `//backends/solidity:<std>_codegen` /
+  `_conformance` / `_test` with solc 0.8.28 and Foundry v1.10.1 sha-pinned
+  and run offline. `standards.bzl` is there (STANDARDS, LEGACY_NETS,
+  DIFFERENTIAL), and `//manifests:all`. Measured: one ERC20 vector edited
+  gives `Executed 2 out of 47` matrix tests.
+- **pflow-cosmwasm**. pflow-rs comes in as a crate_universe git dependency
+  (Cargo.lock's rev), not a `bazel_dep` yet: its pinned rev has no
+  MODULE.bazel, so `standards.bzl` and the vectors splitter are copies until
+  the rev moves past pflow-rs#25. Per standard: `_codegen`, `_conformance`,
+  `_wasm` (wasm32 through a transition, wasm-opt version_133,
+  cosmwasm-check 3.0.11 built from its `.crate`), `_test`. One deviation from
+  the plan below: the Bazel `.wasm` declares `requires_staking`, because
+  crate_universe unifies features across dev-dependencies. That repo's
+  `docs/bazel.md` has the details.
+
+**pflow-solana: not started** (its phase-2 PR was still open). What applies
+when it is: the "Solana, honestly" plan below, unchanged, plus these lessons
+from the two repos above.
+
+- crate_universe needs only the workspace root's Cargo.toml in `manifests`
+  (it reads the members).
+- A crate that `include_str!`s outside its own directory breaks once
+  crate_universe vendors it alone (pflow-solidity's `../../../pflow-cel/...`).
+  Fix it with a crate annotation: a patch plus `compile_data`, with the path
+  passed in through `rustc_env` `$(execpath)`, which rules_rust makes absolute.
+- Tests that read fixtures through `env!("CARGO_MANIFEST_DIR")` need it set
+  to the package path, relative to the runfiles root (the macros in
+  pflow-rs's `bazel/rust.bzl`).
+- A `test_suite`'s `tags` filter its tests. Do not tag a per-standard suite
+  whose members are tagged differently.
+- One compiled test binary, run per standard with a slice (`sh_test` +
+  `run_with_env.sh`), must not carry the whole file as data, or every
+  per-standard target re-runs on any edit.
+- Its LiteSVM tests are per-standard `rust_test`s over the `.so`, on
+  `@pflow_rs//backends/cel:vectors/<std>.json` once it depends on the module.
+- The genrule around `cargo-build-sbf` stays the non-hermetic seam: Linux
+  x86_64 only, with `target_compatible_with`.
+
 ## Part 2, the design for the Rust repos
 
 ### Toolchains and dependencies
