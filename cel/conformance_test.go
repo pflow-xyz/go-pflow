@@ -17,7 +17,11 @@ import (
 // access_cel, and each vector's transition_id. Version 3 adds each refusal's
 // error (the custom error the standard mandates: the access modifier's, or
 // the first failing guard clause's) and the standards v2.1 nets.
-const conformanceSHA256 = "fc1d22bcbb51fc06a595ab0e7a4ae7cfcfad1f91cab136bed9242dbab7d01418"
+// Version 4 (standards v2.2): callback receivers are never the caller, a
+// refusal per clause with a custom error, and each vector's not_a_call
+// classes (the vocabulary is the file's not_a_call_classes); cel validates
+// every vector whatever its classes.
+const conformanceSHA256 = "aa494f68b828f147e2656c891dc6ba33699388a3fe45d3aeb81ad39cca4273a4"
 
 // The vector checks themselves are in conformance_vectors_test.go: this file
 // holds only the pin and the whole-file checks, so a new pin does not touch
@@ -42,8 +46,8 @@ func TestConformanceCoverage(t *testing.T) {
 		t.Skip("a per-net slice; the floor is for the whole file")
 	}
 	v := loadVectors(t)
-	if v.Version != 3 {
-		t.Fatalf("conformance.json version %d, want 3", v.Version)
+	if v.Version != 4 {
+		t.Fatalf("conformance.json version %d, want 4", v.Version)
 	}
 	if len(v.Guards) < 150 {
 		t.Fatalf("too few guards: %d", len(v.Guards))
