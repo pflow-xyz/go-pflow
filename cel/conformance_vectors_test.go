@@ -124,8 +124,8 @@ func TestConformanceSlice(t *testing.T) {
 
 func TestConformanceGuardsByteForByte(t *testing.T) {
 	v := loadVectors(t)
-	if v.Version != 4 {
-		t.Fatalf("conformance vectors version %d, want 4", v.Version)
+	if v.Version != 5 {
+		t.Fatalf("conformance vectors version %d, want 5", v.Version)
 	}
 	for _, g := range v.Guards {
 		if want := g.Net + "#transition:" + g.Transition; g.TransitionID != want {
