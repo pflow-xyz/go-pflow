@@ -20,7 +20,7 @@
 // the standard mandates a custom error for the refusal (OpenZeppelin's
 // ERC20InsufficientBalance for the first failing guard clause, or the
 // access modifier's), CustomError names it, as the conformance vectors'
-// expect.error does (version 3).
+// expect.error does (since version 3).
 //
 // InitialMarking is a pure value: the point each place picks out of the unit,
 // tensored together (Point, Tensor), so genesis is not a special case.
