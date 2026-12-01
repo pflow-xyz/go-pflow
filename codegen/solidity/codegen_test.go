@@ -153,3 +153,51 @@ func TestGenerateSimpleSchema(t *testing.T) {
 
 	t.Logf("Generated Counter contract:\n%s", sol)
 }
+
+// TestGenerateExplicitArcValues covers the arcs an ERC-721 needs: a literal
+// value ("1") is an amount, not a parameter; an address or bool value is
+// assigned; an input arc on an address map clears the slot; a guard's
+// reference to a state reads storage and is never a parameter; and a scalar
+// owner state starts at the deployer.
+func TestGenerateExplicitArcValues(t *testing.T) {
+	schema := dsl.Build("NFT").
+		Version("ERC-721:1.0.0").
+		Data("owner", "address").
+		Data("owners", "map[uint256]address").Exported().
+		Data("operators", "map[address]map[address]bool").
+		Data("balances", "map[address]uint256").
+		Action("transferFrom").Guard("owners[tokenId] == from && caller == from").
+		Action("setApprovalForAll").Guard("operator != address(0)").
+		Action("mint").Guard("caller == owner").
+		Flow("owners", "transferFrom").Keys("tokenId").
+		Flow("balances", "transferFrom").Keys("from").Value("1").
+		Flow("transferFrom", "owners").Keys("tokenId").Value("to").
+		Flow("transferFrom", "balances").Keys("to").Value("1").
+		Flow("setApprovalForAll", "operators").Keys("caller", "operator").Value("isApproved").
+		Flow("mint", "owners").Keys("tokenId").Value("to").
+		Flow("mint", "balances").Keys("to").Value("1").
+		MustSchema()
+
+	sol := Generate(schema)
+	for _, want := range []string{
+		"function transferFrom(address from, address to, uint256 tokenId) external {",
+		"delete owners[tokenId];",
+		"balances[from] -= 1;",
+		"owners[tokenId] = to;",
+		"balances[to] += 1;",
+		"function setApprovalForAll(address operator, bool isApproved) external {",
+		"operators[msg.sender][operator] = isApproved;",
+		"function mint(address to, uint256 tokenId) external onlyOwner {",
+		"require(msg.sender == owner",
+		"        owner = msg.sender;\n",
+	} {
+		if !strings.Contains(sol, want) {
+			t.Errorf("missing %q", want)
+		}
+	}
+	for _, bad := range []string{"uint256 1", ", 1)", "uint256 owners", "address owner,", "uint256 isApproved"} {
+		if strings.Contains(sol, bad) {
+			t.Errorf("unexpected %q", bad)
+		}
+	}
+}

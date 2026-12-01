@@ -173,11 +173,11 @@ type ERC20 struct {
 	Balances    DataState `meta:"type:map[address]uint256,exported"`
 	Allowances  DataState `meta:"type:map[address]map[address]uint256,exported"`
 
-	Transfer     Action `meta:"guard:balances[from] >= amount && to != address(0)"`
-	Approve      Action `meta:""`
+	Transfer     Action `meta:"guard:from == caller && balances[from] >= amount && to != address(0)"`
+	Approve      Action `meta:"guard:owner == caller && current == allowances[owner][spender]"`
 	TransferFrom Action `meta:"guard:balances[from] >= amount && allowances[from][caller] >= amount"`
 	Mint         Action `meta:"guard:to != address(0)"`
-	Burn         Action `meta:"guard:balances[from] >= amount"`
+	Burn         Action `meta:"guard:from == caller && balances[from] >= amount"`
 }
 
 func (ERC20) Flows() []Flow {
@@ -187,7 +187,8 @@ func (ERC20) Flows() []Flow {
 		{From: "Transfer", To: "Balances", Keys: []string{"to"}},
 
 		// Approve flows
-		{From: "Approve", To: "Allowances", Keys: []string{"owner", "spender"}},
+		{From: "Allowances", To: "Approve", Keys: []string{"owner", "spender"}, Value: "current"},
+		{From: "Approve", To: "Allowances", Keys: []string{"owner", "spender"}, Value: "amount"},
 
 		// TransferFrom flows
 		{From: "Balances", To: "TransferFrom", Keys: []string{"from"}},
@@ -250,13 +251,13 @@ func TestTagsERC20(t *testing.T) {
 	if transfer == nil {
 		t.Fatal("expected transfer action")
 	}
-	if transfer.Guard != "balances[from] >= amount && to != address(0)" {
+	if transfer.Guard != "from == caller && balances[from] >= amount && to != address(0)" {
 		t.Errorf("unexpected guard: %q", transfer.Guard)
 	}
 
 	// Verify arcs
-	if len(schema.Arcs) != 10 {
-		t.Errorf("expected 10 arcs, got %d", len(schema.Arcs))
+	if len(schema.Arcs) != 11 {
+		t.Errorf("expected 11 arcs, got %d", len(schema.Arcs))
 	}
 
 	// Verify constraints

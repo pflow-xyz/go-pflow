@@ -1,4 +1,4 @@
-load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
 
 go_library(
     name = "erc_lib",
@@ -21,4 +21,14 @@ go_binary(
     name = "erc",
     embed = [":erc_lib"],
     visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "erc_test",
+    srcs = ["erc_test.go"],
+    embed = [":erc_lib"],
+    deps = [
+        "//tokenmodel",
+        "//tokenmodel/guard",
+    ],
 )

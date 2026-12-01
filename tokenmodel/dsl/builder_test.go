@@ -155,19 +155,21 @@ func TestBuilder_Constraints(t *testing.T) {
 }
 
 func TestBuilder_ERC020(t *testing.T) {
+	// Mirrors examples/erc NewERC020.
 	schema := Build("ERC-020").
 		Version("1.0.0").
 		Data("totalSupply", "uint256").
 		Data("balances", "map[address]uint256").Exported().
 		Data("allowances", "map[address]map[address]uint256").Exported().
-		Action("transfer").Guard("balances[from] >= amount && to != address(0)").
-		Action("approve").
+		Action("transfer").Guard("from == caller && balances[from] >= amount && to != address(0)").
+		Action("approve").Guard("owner == caller && current == allowances[owner][spender]").
 		Action("transferFrom").Guard("balances[from] >= amount && allowances[from][caller] >= amount").
 		Action("mint").Guard("to != address(0)").
-		Action("burn").Guard("balances[from] >= amount").
+		Action("burn").Guard("from == caller && balances[from] >= amount").
 		Flow("balances", "transfer").Keys("from").
 		Flow("transfer", "balances").Keys("to").
-		Flow("approve", "allowances").Keys("owner", "spender").
+		Flow("allowances", "approve").Keys("owner", "spender").Value("current").
+		Flow("approve", "allowances").Keys("owner", "spender").Value("amount").
 		Flow("balances", "transferFrom").Keys("from").
 		Flow("allowances", "transferFrom").Keys("from", "caller").
 		Flow("transferFrom", "balances").Keys("to").
@@ -188,8 +190,8 @@ func TestBuilder_ERC020(t *testing.T) {
 	if len(schema.Actions) != 5 {
 		t.Errorf("expected 5 actions, got %d", len(schema.Actions))
 	}
-	if len(schema.Arcs) != 10 {
-		t.Errorf("expected 10 arcs, got %d", len(schema.Arcs))
+	if len(schema.Arcs) != 11 {
+		t.Errorf("expected 11 arcs, got %d", len(schema.Arcs))
 	}
 	if len(schema.Constraints) != 1 {
 		t.Errorf("expected 1 constraint, got %d", len(schema.Constraints))
