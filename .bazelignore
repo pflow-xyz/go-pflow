@@ -1,3 +1,0 @@
-# cel/ is a separate Go module (its own go.mod, cel-go dependencies), built
-# and tested with go (`make verify`), not part of the Bazel graph.
-cel

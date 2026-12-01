@@ -1,6 +1,6 @@
 # Makefile for go-pflow
 
-.PHONY: help build test test-coverage clean install fmt fmt-check vet lint ssa-goldens scheduled-goldens examples run-basic run-neural run-monitoring run-visualization run-coffeeshop run-coffeeshop-sim run-coffeeshop-sla run-coffeeshop-inventory run-coffeeshop-happy rebuild-all-svg check all verify
+.PHONY: help build test test-coverage clean install fmt fmt-check vet lint ssa-goldens scheduled-goldens examples run-basic run-neural run-monitoring run-visualization run-coffeeshop run-coffeeshop-sim run-coffeeshop-sla run-coffeeshop-inventory run-coffeeshop-happy rebuild-all-svg check all verify bazel-test gazelle
 
 # Default target
 help:
@@ -28,7 +28,9 @@ help:
 	@echo "  make run-coffeeshop-happy - Run coffee shop happy customer scenario (90%+ satisfied)"
 	@echo "  make rebuild-all-svg - Regenerate all SVG visualizations"
 	@echo "  make ssa-goldens     - Regenerate the portable SSA goldens (deliberate act, see stochastic/testdata/README.md)"
-	@echo "  make verify          - The cel module (its own go.mod): gofmt, vet, tests and the shared CEL conformance vectors"
+	@echo "  make verify          - The cel module (its own go.mod): gofmt, vet, tests and the shared CEL conformance vectors; then bazel test //cel/... if bazel is on PATH"
+	@echo "  make bazel-test      - The hermetic Bazel graph as CI runs it: gazelle drift check, then bazel test //..."
+	@echo "  make gazelle         - Regenerate BUILD.bazel files"
 	@echo "  make scheduled-goldens - Regenerate the scheduled+staged SSA golden against the pflow showcase (deliberate act, see stochastic/testdata/README.md)"
 
 # Build the main CLI tool
@@ -263,10 +265,35 @@ publish-check: clean check
 # (cel/testdata/conformance.json, byte-identical in pflow-rs, its sha256
 # pinned in both), and compares pflow-rs's copy when that repo is checked out
 # beside this one (PFLOW_RS).
+#
+# verify runs both builds: the go toolchain first (needs nothing but go), then,
+# when bazelisk or bazel is on PATH, the hermetic Bazel targets for the same
+# module: bazel test //cel/... (the whole-file test with its pin, and one target
+# per net, //cel:conformance_<net>; docs/bazel.md). BAZEL=none skips the Bazel
+# half; with no bazel binary it is skipped with a note, never silently passed.
 PFLOW_RS ?= ../pflow-rs
+BAZEL ?= $(shell command -v bazelisk 2>/dev/null || command -v bazel 2>/dev/null || echo none)
 verify:
 	cd cel && test -z "$$(gofmt -l .)" && go vet ./... && go test -count=1 ./...
 	@if [ -f "$(PFLOW_RS)/crates/pflow-cel/testdata/conformance.json" ]; then \
 		cmp cel/testdata/conformance.json "$(PFLOW_RS)/crates/pflow-cel/testdata/conformance.json" && \
 		echo "conformance.json is byte-identical in $(PFLOW_RS)"; \
 	else echo "no pflow-rs checkout at $(PFLOW_RS): the pinned sha256 is the check"; fi
+	@if [ "$(BAZEL)" = none ]; then \
+		echo "no bazelisk/bazel on PATH: skipped bazel test //cel/... (the go run above covered the same tests)"; \
+	else \
+		echo "$(BAZEL) test //cel/..."; \
+		"$(BAZEL)" test //cel/...; \
+	fi
+
+# The whole hermetic graph, as CI's bazel job runs it: BUILD files checked
+# against the sources (gazelle -mode=diff), then every test target.
+bazel-test:
+	@if [ "$(BAZEL)" = none ]; then echo "bazel-test needs bazelisk or bazel on PATH" >&2; exit 1; fi
+	"$(BAZEL)" run //:gazelle -- -mode=diff
+	"$(BAZEL)" test //...
+
+# Regenerate BUILD.bazel files after adding, moving or importing Go files.
+gazelle:
+	@if [ "$(BAZEL)" = none ]; then echo "gazelle needs bazelisk or bazel on PATH" >&2; exit 1; fi
+	"$(BAZEL)" run //:gazelle

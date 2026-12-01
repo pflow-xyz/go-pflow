@@ -1,0 +1,11 @@
+// Bazel-only Go workspace: gazelle's go_deps reads it (MODULE.bazel) so the core
+// module and cel/ (its own go.mod, for cel-go) resolve as one dependency graph.
+// It is deliberately not named go.work, so the go command never picks it up:
+// `go test ./...` at the root still stops at the core module, as before. To use
+// it with go anyway: GOWORK=$PWD/go.bazel.work go ...
+go 1.24.9
+
+use (
+	.
+	./cel
+)

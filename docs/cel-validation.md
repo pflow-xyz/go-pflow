@@ -177,12 +177,16 @@ The file is generated in pflow-rs (`make cel-vectors`, from
 there, `make verify` regenerates it
 and fails on any difference. Here, `make verify` runs the `cel` module's vet
 and tests, the vectors among them, and compares pflow-rs's copy when that
-repo is checked out beside this one (`PFLOW_RS=../pflow-rs`).
+repo is checked out beside this one (`PFLOW_RS=../pflow-rs`), then
+`bazel test //cel/...` when Bazel is on PATH. Under Bazel each net of the
+vectors is its own target, `//cel:conformance_<net>` (e.g.
+`//cel:conformance_pflow_ERC20`), on its own slice of the file, so a change to
+one net's vectors re-runs one target ([bazel.md](bazel.md)).
 
 Libraries: [cel-go](https://github.com/google/cel-go) (module
 `cel.dev/cel-go` v0.33, Apache-2.0) here, where `cel` is its own Go module so
-cel-go and protobuf stay out of go-pflow's core dependency graph (and out of
-the Bazel graph: `.bazelignore`, `# gazelle:exclude cel`);
+cel-go and protobuf stay out of go-pflow's core module dependencies (Bazel
+reads both go.mod files through `go.bazel.work`);
 [cel-rust](https://github.com/cel-rust/cel-rust) (crate `cel` 0.16, MIT) in
 pflow-rs, where `pflow-cel` is behind the umbrella crate's `cel` feature.
 

@@ -1,0 +1,50 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+load(":conformance.bzl", "cel_conformance_tests")
+
+# cel is its own Go module (cel/go.mod, for cel-go) but part of the one Bazel
+# graph: go.bazel.work feeds both go.mod files to go_deps (MODULE.bazel).
+# go_library / go_test below are gazelle's; :cel_test runs the whole
+# conformance file and its sha256 pin.
+
+# //cel:conformance_<net>: one test per net of testdata/conformance.json, each
+# on its own slice of the file, plus the suites :conformance (everything),
+# :conformance_standards (the 14 of pflow_tokenmodel::standards::all()) and
+# :conformance_legacy. See conformance.bzl and docs/bazel.md.
+cel_conformance_tests()
+
+go_library(
+    name = "cel",
+    srcs = [
+        "acl.go",
+        "doc.go",
+        "eval.go",
+        "initial.go",
+        "net.go",
+        "translate.go",
+        "types.go",
+        "validate.go",
+    ],
+    importpath = "github.com/pflow-xyz/go-pflow/cel",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//tokenmodel",
+        "//tokenmodel/guard",
+        "@dev_cel_cel_go//cel",
+        "@dev_cel_cel_go//common/types",
+    ],
+)
+
+go_test(
+    name = "cel_test",
+    srcs = [
+        "conformance_test.go",
+        "conformance_vectors_test.go",
+        "validate_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":cel"],
+    deps = [
+        "//tokenmodel",
+        "//tokenmodel/dsl",
+    ],
+)
