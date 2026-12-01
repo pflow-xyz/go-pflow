@@ -1,0 +1,8 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "solctest",
+    srcs = ["solctest.go"],
+    importpath = "github.com/pflow-xyz/go-pflow/codegen/solidity/solctest",
+    visibility = ["//visibility:public"],
+)

@@ -196,12 +196,11 @@ func (g *generator) generateStateVariables() string {
 	var b strings.Builder
 	b.WriteString("    // ============ State Variables ============\n\n")
 
-	// Add epoch support if schema uses time-based features
-	if g.hasTimeBasedFeatures() {
-		b.WriteString("    uint256 public currentEpoch;\n")
-	}
-
-	// Add event sequence counter for debugging
+	// Every event is emitted as (currentEpoch, eventSequence++, ...), so both
+	// counters are declared for every schema, not only for vesting ones: a
+	// schema without time-based features still emits events. Same declaration
+	// as pflow-rs's pflow-solidity (codegen.rs, state_variables).
+	b.WriteString("    uint256 public currentEpoch;\n")
 	b.WriteString("    uint256 internal eventSequence;\n")
 
 	for _, state := range g.schema.States {
@@ -820,7 +819,13 @@ func (g *generator) generateViewFunctions() string {
 
 		// Public state variables already have auto-generated getters
 		// Add helper functions for common queries
-		if state.ID == "balances" {
+		// A multi-token (ERC-1155) balances map is keyed id then account, so
+		// its view takes both; same split as pflow-rs's view_functions.
+		if state.ID == "balances" && strings.HasPrefix(state.Type, "map[uint256]map[address]") {
+			b.WriteString("    function balanceOf(address account, uint256 id) external view returns (uint256) {\n")
+			b.WriteString("        return balances[id][account];\n")
+			b.WriteString("    }\n\n")
+		} else if state.ID == "balances" {
 			b.WriteString("    function balanceOf(address account) external view returns (uint256) {\n")
 			b.WriteString("        return balances[account];\n")
 			b.WriteString("    }\n\n")

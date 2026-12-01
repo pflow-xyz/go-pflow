@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pflow-xyz/go-pflow/codegen/solidity/solctest"
+	"github.com/pflow-xyz/go-pflow/tokenmodel"
 	"github.com/pflow-xyz/go-pflow/tokenmodel/dsl"
 )
 
@@ -152,6 +154,52 @@ func TestGenerateSimpleSchema(t *testing.T) {
 	}
 
 	t.Logf("Generated Counter contract:\n%s", sol)
+}
+
+// TestGeneratedSchemasCompile compiles this file's schemas with solc. A
+// schema without vesting state used to emit currentEpoch without declaring it.
+func TestGeneratedSchemasCompile(t *testing.T) {
+	for _, s := range []*tokenmodel.Schema{
+		dsl.Build("TestToken").
+			Version("ERC-020:1.0.0").
+			Data("balances", "map[address]uint256").Exported().
+			Data("allowances", "map[address]map[address]uint256").Exported().
+			Data("totalSupply", "uint256").Exported().
+			Action("transfer").Guard("balances[from] >= amount && to != address(0)").
+			Action("approve").
+			Action("transferFrom").Guard("balances[from] >= amount && allowances[from][caller] >= amount && to != address(0)").
+			Action("mint").
+			Action("burn").Guard("balances[from] >= amount").
+			Flow("balances", "transfer").Keys("from").
+			Flow("transfer", "balances").Keys("to").
+			Flow("allowances", "approve").Keys("owner", "spender").
+			Flow("approve", "allowances").Keys("owner", "spender").
+			Flow("balances", "transferFrom").Keys("from").
+			Flow("transferFrom", "balances").Keys("to").
+			Flow("allowances", "transferFrom").Keys("from", "caller").
+			Flow("mint", "balances").Keys("to").
+			Flow("mint", "totalSupply").
+			Flow("balances", "burn").Keys("from").
+			Flow("totalSupply", "burn").
+			Constraint("conservation", "sum(balances) == totalSupply").
+			MustSchema(),
+		dsl.Build("Counter").
+			Version("1.0.0").
+			Token("count").Initial(100).Exported().
+			Action("increment").
+			Action("decrement").Guard("count > 0").
+			Flow("increment", "count").
+			Flow("count", "decrement").
+			MustSchema(),
+	} {
+		t.Run(s.Name, func(t *testing.T) {
+			sol := Generate(s)
+			if !strings.Contains(sol, "uint256 public currentEpoch;") {
+				t.Error("events emit currentEpoch, so it must be declared")
+			}
+			solctest.Compile(t, s.Name, sol)
+		})
+	}
 }
 
 // TestGenerateExplicitArcValues covers the arcs an ERC-721 needs: a literal

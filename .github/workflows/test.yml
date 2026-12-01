@@ -34,6 +34,23 @@ jobs:
       - name: vet
         run: go vet ./...
 
+      # The codegen/solidity and examples/erc tests compile every generated
+      # contract with a real solc (codegen/solidity/solctest). Pinned version,
+      # checksum from https://binaries.soliditylang.org/linux-amd64/list.json.
+      # PFLOW_REQUIRE_SOLC=1 turns a missing solc into a failure, not a skip.
+      - name: solc 0.8.28 (pinned)
+        env:
+          SOLC_FILE: solc-linux-amd64-v0.8.28+commit.7893614a
+          SOLC_SHA256: 9a0fb7e0db2c0641dbae1c5cc645dc686820c83af516226abb1c0a2f76636f25
+        run: |
+          mkdir -p "$HOME/solc"
+          curl -fsSL "https://binaries.soliditylang.org/linux-amd64/$SOLC_FILE" -o "$HOME/solc/solc"
+          echo "$SOLC_SHA256  $HOME/solc/solc" | sha256sum -c -
+          chmod +x "$HOME/solc/solc"
+          "$HOME/solc/solc" --version
+          echo "SOLC=$HOME/solc/solc" >> "$GITHUB_ENV"
+          echo "PFLOW_REQUIRE_SOLC=1" >> "$GITHUB_ENV"
+
       - name: test
         run: go test ./...
 
