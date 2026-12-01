@@ -1,6 +1,6 @@
 # Makefile for go-pflow
 
-.PHONY: help build test test-coverage clean install fmt fmt-check vet lint ssa-goldens scheduled-goldens examples run-basic run-neural run-monitoring run-visualization run-coffeeshop run-coffeeshop-sim run-coffeeshop-sla run-coffeeshop-inventory run-coffeeshop-happy rebuild-all-svg check all
+.PHONY: help build test test-coverage clean install fmt fmt-check vet lint ssa-goldens scheduled-goldens examples run-basic run-neural run-monitoring run-visualization run-coffeeshop run-coffeeshop-sim run-coffeeshop-sla run-coffeeshop-inventory run-coffeeshop-happy rebuild-all-svg check all verify
 
 # Default target
 help:
@@ -28,6 +28,7 @@ help:
 	@echo "  make run-coffeeshop-happy - Run coffee shop happy customer scenario (90%+ satisfied)"
 	@echo "  make rebuild-all-svg - Regenerate all SVG visualizations"
 	@echo "  make ssa-goldens     - Regenerate the portable SSA goldens (deliberate act, see stochastic/testdata/README.md)"
+	@echo "  make verify          - The cel module (its own go.mod): gofmt, vet, tests and the shared CEL conformance vectors"
 	@echo "  make scheduled-goldens - Regenerate the scheduled+staged SSA golden against the pflow showcase (deliberate act, see stochastic/testdata/README.md)"
 
 # Build the main CLI tool
@@ -255,3 +256,17 @@ publish-check: clean check
 	@echo "  1. git add ."
 	@echo "  2. git commit -m 'Prepare for publication'"
 	@echo "  3. git push"
+
+# The cel package is its own Go module (cel/go.mod), so cel-go and its
+# protobuf dependencies stay out of this module: `go test ./...` at the root
+# does not reach it. verify runs it, including the CEL conformance vectors
+# (cel/testdata/conformance.json, byte-identical in pflow-rs, its sha256
+# pinned in both), and compares pflow-rs's copy when that repo is checked out
+# beside this one (PFLOW_RS).
+PFLOW_RS ?= ../pflow-rs
+verify:
+	cd cel && test -z "$$(gofmt -l .)" && go vet ./... && go test -count=1 ./...
+	@if [ -f "$(PFLOW_RS)/crates/pflow-cel/testdata/conformance.json" ]; then \
+		cmp cel/testdata/conformance.json "$(PFLOW_RS)/crates/pflow-cel/testdata/conformance.json" && \
+		echo "conformance.json is byte-identical in $(PFLOW_RS)"; \
+	else echo "no pflow-rs checkout at $(PFLOW_RS): the pinned sha256 is the check"; fi

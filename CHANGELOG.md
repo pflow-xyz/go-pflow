@@ -7,6 +7,16 @@ stage-expansion and schedules landing in the engine.
 
 ## Unreleased
 
+- **`cel`: CEL validation of proposed firings**, a new Go module
+  (`github.com/pflow-xyz/go-pflow/cel`, its own `go.mod`) that changes no
+  existing package. `ValidateFiring` checks that a proposed transaction (net,
+  input marking, transition, bindings, output marking) is a firing: enabled,
+  guard true in CEL (cel-go), output equal to input plus the bound effect.
+  `GuardToCEL` writes `tokenmodel/guard`'s AST as CEL text; `InitialMarking`
+  is a pure value. Held, with pflow-rs's `pflow-cel`, to
+  `cel/testdata/conformance.json`. Not tagged yet: `cel/go.mod` still
+  replaces go-pflow with `../`. See `docs/cel-validation.md`.
+
 - **`composite`: four composition tools ported from pflow-rs** (`bundle_net`,
   `bundle_prove`, `bundle_check_proof`, `bundle_parts`), a new package that
   changes no existing one. A flattened bundle was not an ordinary pflow.xyz net,

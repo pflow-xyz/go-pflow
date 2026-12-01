@@ -37,6 +37,14 @@ jobs:
       - name: test
         run: go test ./...
 
+      # cel is its own module (cel/go.mod: cel-go stays out of the core
+      # module), so the root ./... does not reach it.
+      - name: cel module (vet, test, CEL conformance vectors)
+        working-directory: cel
+        run: |
+          go vet ./...
+          go test ./...
+
       # Race detector, limited to the packages whose non-test sources spawn
       # goroutines or use sync primitives, so CI time stays bounded.
       - name: test -race (concurrent packages)
