@@ -164,5 +164,13 @@ jobs:
       - name: Build
         run: bazel build //... $BAZEL_REMOTE
 
+      # //... includes the cel module (its own go.mod, read through
+      # go.bazel.work) and its per-net conformance targets.
       - name: Test
         run: bazel test //... --test_output=errors $BAZEL_REMOTE
+
+      # The same cel targets again, already cached by the step above: this
+      # prints one PASSED/FAILED line per net of cel/testdata/conformance.json
+      # (//cel:conformance_<net>), so a red standard is named in the log.
+      - name: CEL conformance, one target per net
+        run: bazel test //cel:conformance --test_summary=short $BAZEL_REMOTE

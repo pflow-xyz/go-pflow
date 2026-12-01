@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+go_library(
+    name = "vectorsplit_lib",
+    srcs = [
+        "main.go",
+        "split.go",
+    ],
+    importpath = "github.com/pflow-xyz/go-pflow/cel/internal/vectorsplit",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "vectorsplit",
+    embed = [":vectorsplit_lib"],
+    visibility = ["//cel:__subpackages__"],
+)
+
+go_test(
+    name = "vectorsplit_test",
+    srcs = ["split_test.go"],
+    embed = [":vectorsplit_lib"],
+)

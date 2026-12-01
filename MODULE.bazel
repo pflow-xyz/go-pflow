@@ -22,9 +22,24 @@ go_sdk = use_extension("@io_bazel_rules_go//go:extensions.bzl", "go_sdk")
 go_sdk.download(version = "1.26.0")
 go_sdk.nogo(nogo = "//:nogo")
 
-# External Go deps come straight from go.mod / go.sum.
+# External Go deps come straight from go.mod / go.sum. cel/ is its own Go module
+# (cel-go stays out of the core module's go.mod, so `go get` on the core never
+# pulls it in) but one Bazel graph: go.bazel.work lists both go.mod files, and
+# go_deps resolves their union with MVS. (go_deps takes one from_file tag, so a
+# work file is the only way to read two go.mod files.) It is not named go.work,
+# so the go command ignores it and `go test ./...` keeps its old scope.
 go_deps = use_extension("@bazel_gazelle//:extensions.bzl", "go_deps")
-go_deps.from_file(go_mod = "//:go.mod")
+go_deps.from_file(go_work = "//:go.bazel.work")
+
+# cel-go ships its own BUILD files (go_default_library naming, protobuf rules
+# through googleapis/com_google_protobuf). Regenerate them instead, so its
+# packages are named and wired like every other go_deps module and its protos
+# come precompiled from the Go modules (google.golang.org/protobuf, genproto)
+# rather than from a protoc build.
+go_deps.gazelle_override(
+    build_file_generation = "on",
+    path = "cel.dev/cel-go",
+)
 
 # F4: make gnark-crypto's amd64/arm64 assembly build hermetically under Bazel,
 # so the hermetic artifact uses the SAME field backend `make build` ships instead
@@ -46,5 +61,6 @@ use_repo(
     "com_github_consensys_gnark_crypto",
     "com_github_google_uuid",
     "com_github_holiman_uint256",
+    "dev_cel_cel_go",
     "org_modernc_sqlite",
 )
