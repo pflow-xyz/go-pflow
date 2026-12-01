@@ -1,6 +1,9 @@
 package stochastic
 
 import (
+	"crypto/sha256"
+	"encoding/binary"
+	"encoding/hex"
 	"math"
 	"math/rand"
 	"runtime"
@@ -145,13 +148,72 @@ func TestFrexp(t *testing.T) {
 	}
 }
 
+// plogProbeInputs is 10k inputs for the plog checks below. Every input is
+// computed exactly (no transcendental), so the set is the same on every GOARCH:
+// math.Exp is assembly on amd64 and arm64 and need not agree between them.
+func plogProbeInputs() []float64 {
+	rng := rand.New(rand.NewSource(1)) //nolint:gosec // a fixed exploration seed
+	xs := make([]float64, 0, 10_000)
+	for i := 0; i < 10_000; i++ {
+		var x float64
+		switch i % 3 {
+		case 0:
+			x = rng.Float64() // the SSA's domain, (0,1]
+		case 1:
+			x = rng.Float64() * 1e6
+		default:
+			// wide dynamic range, about e^±500; Ldexp is exact
+			x = math.Ldexp(0.5+rng.Float64(), rng.Intn(1442)-721)
+		}
+		if x != 0 {
+			xs = append(xs, x)
+		}
+	}
+	return xs
+}
+
+// plogProbeDigest is the SHA-256 of plog's big-endian bits over
+// plogProbeInputs, in order. It was computed on linux/amd64 and darwin/amd64,
+// where plog also equals the runtime's math.Log on every one of these inputs
+// (TestPlogMatchesMathLog), and it must come out the same on every GOARCH.
+const plogProbeDigest = "929cc9c616c0280be5ce4e0718e85a46cad0d32efe406c2de78f4c94d9fb8801"
+
+// TestPlogProbeDigest is the cross-architecture half of the plog contract:
+// plog gives amd64's bits on whatever GOARCH this runs, over 10k inputs.
+// On arm64 this is the check TestPlogMatchesMathLog cannot make, because
+// there the runtime's math.Log is itself compiled with fused multiply-adds.
+func TestPlogProbeDigest(t *testing.T) {
+	h := sha256.New()
+	var buf [8]byte
+	for _, x := range plogProbeInputs() {
+		binary.BigEndian.PutUint64(buf[:], math.Float64bits(plog(x)))
+		h.Write(buf[:])
+	}
+	if got := hex.EncodeToString(h.Sum(nil)); got != plogProbeDigest {
+		t.Errorf("plog digest over plogProbeInputs on %s = %s, want %s", runtime.GOARCH, got, plogProbeDigest)
+	}
+}
+
+// fmaFusingGOARCH lists the GOARCHes whose Go backend fuses x*y+z into one
+// FMA instruction. There the runtime's pure-Go math.Log (log.go, no
+// float64() guards) is compiled fused and differs from fdlibm in the last
+// bit for some inputs, so it is not a reference for plog.
+var fmaFusingGOARCH = map[string]bool{
+	"arm64": true, "ppc64": true, "ppc64le": true, "riscv64": true, "loong64": true, "s390x": true,
+}
+
 // TestPlogMatchesMathLog is a platform statement, not part of the contract:
 // on this GOARCH the runtime's math.Log agrees bit for bit with the pure
 // function plog copies, on the spec vectors and on 10k random inputs. amd64
-// uses assembly (log_amd64.s) and arm64 the pure function; s390x has a third
-// implementation the check does not cover. The explicit copy is what ships
-// either way — this test exists to make a divergence visible, not to license
-// calling math.Log.
+// uses assembly (log_amd64.s); s390x has a third implementation. The explicit
+// copy is what ships either way — this test exists to make a divergence
+// visible, not to license calling math.Log.
+//
+// It does not run on a GOARCH whose compiler fuses multiply-adds. arm64's
+// math.Log is the pure function, but compiled with FMADD/FMSUB, so it is a
+// different function from plog (whose products are float64()-rounded) and
+// from amd64's: on darwin/arm64 (go1.25) many of the probe inputs differ by
+// one ulp. plog matching amd64 there is TestPlogProbeDigest's job.
 //
 // The agreement holds on the normal range only. On linux/amd64 (go1.26)
 // math.Log(5e-324) returns -709.0895657128241 (0xC08628B76E3A7B61): the
@@ -161,28 +223,15 @@ func TestFrexp(t *testing.T) {
 // "fixed" to match the assembly; the SSA never reaches this range anyway
 // (u = 1 - x1 >= 2^-53).
 func TestPlogMatchesMathLog(t *testing.T) {
-	if runtime.GOARCH == "s390x" {
-		t.Skip("s390x has its own math.Log; plog is the portable one regardless")
+	if fmaFusingGOARCH[runtime.GOARCH] {
+		t.Skipf("%s's math.Log is compiled with fused multiply-adds, so it is not plog's reference; TestPlogProbeDigest holds plog to amd64's bits instead", runtime.GOARCH)
 	}
 	for _, c := range plogVectors {
 		if a, b := math.Float64bits(plog(c.x)), math.Float64bits(math.Log(c.x)); a != b {
 			t.Errorf("plog(%v) = %#x but math.Log = %#x on %s", c.x, a, b, runtime.GOARCH)
 		}
 	}
-	rng := rand.New(rand.NewSource(1)) //nolint:gosec // a fixed exploration seed
-	for i := 0; i < 10_000; i++ {
-		var x float64
-		switch i % 3 {
-		case 0:
-			x = rng.Float64() // the SSA's domain, (0,1]
-		case 1:
-			x = rng.Float64() * 1e6
-		default:
-			x = math.Exp((rng.Float64() - 0.5) * 1000) // wide dynamic range
-		}
-		if x == 0 {
-			continue
-		}
+	for _, x := range plogProbeInputs() {
 		if a, b := math.Float64bits(plog(x)), math.Float64bits(math.Log(x)); a != b {
 			t.Errorf("plog(%v) = %#x but math.Log = %#x on %s", x, a, b, runtime.GOARCH)
 		}

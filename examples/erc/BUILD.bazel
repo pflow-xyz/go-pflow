@@ -25,9 +25,14 @@ go_binary(
 
 go_test(
     name = "erc_test",
-    srcs = ["erc_test.go"],
+    srcs = [
+        "compile_test.go",
+        "erc_test.go",
+    ],
     embed = [":erc_lib"],
     deps = [
+        "//codegen/solidity",
+        "//codegen/solidity/solctest",
         "//tokenmodel",
         "//tokenmodel/guard",
     ],

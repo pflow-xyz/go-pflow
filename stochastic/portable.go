@@ -70,7 +70,10 @@ func (s *portableSampler) normal() float64 {
 	for {
 		u1 := 2*s.x.uniform() - 1
 		u2 := 2*s.x.uniform() - 1
-		sq := u1*u1 + u2*u2
+		// Both squares are rounded before the add: unconverted, the arm64
+		// backend fuses this into one FMADD (u1*u1 + rounded(u2*u2)), a
+		// different value from amd64, Rust and JS for some pairs.
+		sq := float64(u1*u1) + float64(u2*u2)
 		if sq > 0 && sq < 1 {
 			mul := math.Sqrt(-2 * plog(sq) / sq)
 			s.spare = u2 * mul
