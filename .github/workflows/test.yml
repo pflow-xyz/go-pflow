@@ -91,6 +91,25 @@ jobs:
       - name: ZK field backend parity (purego vs asm)
         run: ./scripts/zk-parity-check.sh
 
+  # The same suite on arm64. Go fuses x*y+z into one FMA instruction on arm64
+  # and not on amd64, so an unguarded multiply-add on the portable SSA/SDE path
+  # (stochastic/portable.go) passes on amd64 and changes bits on arm64; the
+  # portable goldens and TestPlogProbeDigest catch that only if something runs
+  # them on arm64. No pinned solc here (no official linux-arm64 0.8.28 build),
+  # so the solc compile tests skip in this job and run in `test`.
+  test-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24'
+          cache: true
+
+      - name: test
+        run: go test ./...
+
   # Exercises the hermetic Bazel graph so BUILD.bazel / MODULE.bazel can't
   # silently drift from the Go sources, and so the core's artifacts populate
   # the shared remote cache (bazel.stackdump.com) that every consumer reuses.
