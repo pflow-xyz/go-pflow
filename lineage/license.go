@@ -1,6 +1,7 @@
 package lineage
 
 import (
+	"encoding/json"
 	"errors"
 	"strings"
 )
@@ -20,11 +21,11 @@ const (
 // DefaultBase is the site a model page's lineage links point at.
 const DefaultBase = "https://pflow.xyz"
 
-// LicenseURL is the licence's deed URL, or "" for all rights reserved (and
-// for an id that is not a licence). An empty id is the default, CC0 1.0.
+// LicenseURL is the licence's deed URL, or "" for all rights reserved and
+// for anything that is not one of the three exact ids (including "").
 func LicenseURL(id string) string {
 	switch id {
-	case LicenseCC0, "":
+	case LicenseCC0:
 		return "https://creativecommons.org/publicdomain/zero/1.0/"
 	case LicenseCCBY:
 		return "https://creativecommons.org/licenses/by/4.0/"
@@ -53,7 +54,7 @@ func (r *Record) StorableOnServer() error {
 // caller to fill once the new net is sealed.
 func Fork(parentCID string, parent *Record, madeWith, author string) *Record {
 	r := &Record{
-		Context:     Context,
+		Context:     json.RawMessage(`"` + Context + `"`),
 		Type:        RecordType,
 		DerivedFrom: []Derivation{{CID: parentCID, Kind: KindFork}},
 		MadeWith:    madeWith,

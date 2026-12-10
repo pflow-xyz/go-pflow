@@ -53,7 +53,7 @@ if err := child.StorableOnServer(); err != nil {
 
 | field | values | default |
 |---|---|---|
-| `@context` | `https://pflow.xyz/schema` | added |
+| `@context` | `https://pflow.xyz/schema`, or the record's own (kept as it is) | added when absent |
 | `@type` | `ModelRecord` (anything else is refused) | added |
 | `modelCID` | a CID, required | |
 | `model` | the net itself (a JSON object) | none |
@@ -68,9 +68,22 @@ if err := child.StorableOnServer(); err != nil {
 | `marks` | list of `{target, targetKind, note}`, `targetKind` `place` · `transition` | none |
 | `signature` | `{@type, sigType, publicKey, sig, signedFields}` | none |
 
-Unknown keys are kept on read and written back.
+Unknown keys are kept on read and written back, at every level: the record,
+each `derivedFrom` entry, each mark, the signature.
 
 An unknown key is signed only when `signedFields` names it.
+
+An empty `madeWith`, `author`, `judgedBy` or edge `note` reads as absent, and so
+does an empty `derivedFrom` or `marks` list. None of them is written back.
+
+An empty `license`, `visibility` or `verdict` is refused. To clear a verdict,
+leave it out.
+
+A known field that is `null` is refused, naming the field.
+
+An empty `signedFields` list is refused: a signature over no fields says nothing.
+
+Length limits count Unicode code points.
 
 A model is a fork of one model: at most one `derivedFrom` entry has kind `fork`.
 

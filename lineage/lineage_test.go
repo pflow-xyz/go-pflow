@@ -138,36 +138,53 @@ func TestUnknownKeysRoundTrip(t *testing.T) {
 	}
 }
 
-func TestEmptyFreeTextSurvives(t *testing.T) {
-	// a field present as "" (or []) is written back, so a signature made
-	// elsewhere over it gives the same payload here
-	in := `{"modelCID":"` + mCID + `","madeWith":"","author":"","derivedFrom":[]}`
+func TestEmptyIsAbsent(t *testing.T) {
+	// an empty free-text field or list reads as absent and is not written,
+	// nor are empty signature strings
+	in := `{"modelCID":"` + mCID + `","madeWith":"","author":"","judgedBy":"","derivedFrom":[],"marks":[],
+		"signature":{"@type":"","sig":"0x01"}}`
 	r, err := Parse([]byte(in))
 	if err != nil {
 		t.Fatal(err)
 	}
-	p, _ := SigningPayload(r)
-	want := `{"author":"","derivedFrom":[],"license":"CC0-1.0","madeWith":"","modelCID":"` + mCID + `","visibility":"public"}`
-	if string(p) != want {
-		t.Fatalf("payload\n got %s\nwant %s", p, want)
+	if r.DerivedFrom != nil || r.Marks != nil {
+		t.Errorf("empty lists kept: %#v %#v", r.DerivedFrom, r.Marks)
 	}
-	// and an absent one stays absent
-	r, _ = Parse([]byte(`{"modelCID":"` + mCID + `"}`))
 	out, _ := json.Marshal(r)
-	for _, k := range []string{"madeWith", "author", "derivedFrom", "marks", "signature", "verdict"} {
+	for _, k := range []string{"madeWith", "author", "judgedBy", "derivedFrom", "marks", "verdict"} {
 		if strings.Contains(string(out), `"`+k+`"`) {
-			t.Errorf("absent %s written: %s", k, out)
+			t.Errorf("empty %s written: %s", k, out)
 		}
+	}
+	if strings.Contains(string(out), `"@type":""`) {
+		t.Errorf("empty signature @type written: %s", out)
 	}
 }
 
-func TestSignedFieldsEmptyListIsNotAbsent(t *testing.T) {
-	r, err := Parse([]byte(`{"modelCID":"` + mCID + `","signature":{"signedFields":[]}}`))
+func TestEmptySignedFieldsRefused(t *testing.T) {
+	_, err := Parse([]byte(`{"modelCID":"` + mCID + `","signature":{"signedFields":[]}}`))
+	var fe *FieldError
+	if !errors.As(err, &fe) || fe.Field != "signature" {
+		t.Fatalf("got %v, want a refusal on signature", err)
+	}
+	// a hand-built record is held to the same rule
+	r := &Record{ModelCID: mCID, Signature: &Signature{SignedFields: []string{}}}
+	if err := r.Validate(); !errors.As(err, &fe) || fe.Field != "signature" {
+		t.Fatalf("Validate: %v", err)
+	}
+}
+
+func TestContextKept(t *testing.T) {
+	r, err := Parse([]byte(`{"@context":{"@vocab":"https://pflow.xyz/schema#"},"modelCID":"` + mCID + `"}`))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p, _ := SigningPayload(r); string(p) != "{}" {
-		t.Fatalf("payload %s, want {}", p)
+	out, _ := r.MarshalJSON()
+	if !strings.HasPrefix(string(out), `{"@context":{"@vocab":"https://pflow.xyz/schema#"},"@type":"ModelRecord"`) {
+		t.Fatalf("own @context not kept: %s", out)
+	}
+	if _, err := Parse([]byte(`{"@context":null,"modelCID":"` + mCID + `"}`)); err == nil {
+		t.Fatal("a null @context accepted")
 	}
 }
 
@@ -192,6 +209,11 @@ func TestRefusals(t *testing.T) {
 		{`{"modelCID":"` + mCID + `","marks":[{"target":"p","targetKind":"place","note":"` + strings.Repeat("x", MaxMarkNote+1) + `"}]}`, "note"},
 		{`{"modelCID":"` + mCID + `","signature":{"signedFields":"modelCID"}}`, "signedFields"},
 		{`{"modelCID":"` + mCID + `","signature":{"sig":5}}`, "signature"},
+		{`{"modelCID":"` + mCID + `","signature":{"signedFields":[]}}`, "signature"},
+		{`{"modelCID":"` + mCID + `","verdict":""}`, "verdict"},
+		{`{"modelCID":"` + mCID + `","visibility":""}`, "visibility"},
+		{`{"modelCID":"` + mCID + `","author":null}`, "author"},
+		{`{"modelCID":"` + mCID + `","derivedFrom":[{"cid":"` + p1CID + `","kind":"fork","note":null}]}`, "note"},
 	} {
 		_, err := Parse([]byte(c.in))
 		var fe *FieldError
@@ -274,7 +296,8 @@ func TestForkWarnings(t *testing.T) {
 func TestLicenseURL(t *testing.T) {
 	for id, want := range map[string]string{
 		LicenseCC0:               "https://creativecommons.org/publicdomain/zero/1.0/",
-		"":                       "https://creativecommons.org/publicdomain/zero/1.0/",
+		"":                       "",
+		"cc0":                    "",
 		LicenseCCBY:              "https://creativecommons.org/licenses/by/4.0/",
 		LicenseAllRightsReserved: "",
 		"unlicensed":             "",

@@ -106,11 +106,9 @@ func refuse(field, format string, a ...any) error {
 type Derivation struct {
 	CID  string `json:"cid"`
 	Kind string `json:"kind"`
-	Note string `json:"note,omitempty"`
+	Note string `json:"note,omitempty"` // "" is absent
 	// Extra holds keys this version does not know, written back unchanged.
 	Extra map[string]json.RawMessage `json:"-"`
-
-	hasNote bool // note was read, possibly as ""
 }
 
 // Mark is a human reading of the model, pinned to a place or a transition.
@@ -132,18 +130,19 @@ type Signature struct {
 	SignedFields []string `json:"signedFields,omitempty"`
 	// Extra holds keys this version does not know, written back unchanged.
 	Extra map[string]json.RawMessage `json:"-"`
-
-	present map[string]bool // string fields read, possibly as ""
 }
 
 // Record is the pflow model record.
 //
-// A free-text field (madeWith, author, judgedBy, a derivation's note, the
-// signature's strings) that was read as an empty string is written back as
-// one, so a record signed elsewhere gives the same signing payload here. A
-// list that is nil is absent; a non-nil empty list is written as [].
+// An empty string or an empty list is absent: an empty madeWith, author,
+// judgedBy, edge note, derivedFrom or marks reads as absent and is not
+// written back. An empty license, visibility or verdict that was read is
+// refused rather than defaulted (to clear a verdict, leave it out).
 type Record struct {
-	Context     string          `json:"@context"`
+	// Context is the record's own @context, kept as it was read (a string, a
+	// list, an object); empty means absent, and Context (the constant) is
+	// written in its place.
+	Context     json.RawMessage `json:"@context"`
 	Type        string          `json:"@type"`
 	ModelCID    string          `json:"modelCID"`
 	Model       json.RawMessage `json:"model,omitempty"`
@@ -160,7 +159,7 @@ type Record struct {
 	// unchanged. They are signed only when signature.signedFields names them.
 	Extra map[string]json.RawMessage `json:"-"`
 
-	present map[string]bool // string fields that were read, possibly as ""
+	present map[string]bool // @type, license, visibility, verdict: read, possibly as ""
 }
 
 // Parse reads a record: it rewrites kind aliases (merge→cross,
@@ -188,8 +187,8 @@ func Parse(data []byte) (*Record, error) {
 func (r *Record) Normalized() *Record {
 	n := *r
 	// a default fills an absent field; one read as "" stays "" and is refused
-	if n.Context == "" && !r.present["@context"] {
-		n.Context = Context
+	if len(n.Context) == 0 {
+		n.Context = json.RawMessage(`"` + Context + `"`)
 	}
 	if n.Type == "" && !r.present["@type"] {
 		n.Type = RecordType
@@ -273,10 +272,16 @@ func (r *Record) Validate() error {
 	default:
 		return refuse("visibility", "%q is not public or private", n.Visibility)
 	}
+	if n.Verdict == "" && n.present["verdict"] {
+		return refuse("verdict", "empty: to clear a verdict, leave it out")
+	}
 	switch n.Verdict {
 	case "", VerdictKeep, VerdictDrop, VerdictStar:
 	default:
 		return refuse("verdict", "%q is not keep, drop or star", n.Verdict)
+	}
+	if n.Signature != nil && n.Signature.SignedFields != nil && len(n.Signature.SignedFields) == 0 {
+		return refuse("signature", "signedFields is empty: a signature over no fields")
 	}
 	for i, m := range n.Marks {
 		switch m.TargetKind {
@@ -296,6 +301,8 @@ func (r *Record) Validate() error {
 	}
 	return nil
 }
+
+func isNull(raw json.RawMessage) bool { return bytes.Equal(bytes.TrimSpace(raw), []byte("null")) }
 
 func isJSONObject(raw json.RawMessage) bool {
 	b := bytes.TrimSpace(raw)
@@ -320,7 +327,7 @@ func readString(m map[string]json.RawMessage, key, field string, dst *string) (b
 		return false, nil
 	}
 	delete(m, key)
-	if err := json.Unmarshal(raw, dst); err != nil || bytes.Equal(bytes.TrimSpace(raw), []byte("null")) {
+	if isNull(raw) || json.Unmarshal(raw, dst) != nil {
 		return true, refuse(field, "not a string")
 	}
 	return true, nil
@@ -334,11 +341,18 @@ func (r *Record) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	*r = Record{present: map[string]bool{}}
+	if raw, ok := m["@context"]; ok {
+		delete(m, "@context")
+		if isNull(raw) {
+			return refuse("@context", "null")
+		}
+		r.Context = append(json.RawMessage(nil), bytes.TrimSpace(raw)...)
+	}
 	for _, f := range []struct {
 		key string
 		dst *string
 	}{
-		{"@context", &r.Context}, {"@type", &r.Type}, {"modelCID", &r.ModelCID},
+		{"@type", &r.Type}, {"modelCID", &r.ModelCID},
 		{"madeWith", &r.MadeWith}, {"license", &r.License}, {"visibility", &r.Visibility},
 		{"author", &r.Author}, {"verdict", &r.Verdict}, {"judgedBy", &r.JudgedBy},
 	} {
@@ -346,7 +360,10 @@ func (r *Record) UnmarshalJSON(data []byte) error {
 		if err != nil {
 			return err
 		}
-		r.present[f.key] = ok
+		switch f.key {
+		case "@type", "license", "visibility", "verdict":
+			r.present[f.key] = ok
+		}
 	}
 	if raw, ok := m["model"]; ok {
 		delete(m, "model")
@@ -361,7 +378,9 @@ func (r *Record) UnmarshalJSON(data []byte) error {
 		if err := json.Unmarshal(raw, &items); err != nil || items == nil {
 			return refuse("derivedFrom", "not a list")
 		}
-		r.DerivedFrom = make([]Derivation, len(items))
+		if len(items) > 0 {
+			r.DerivedFrom = make([]Derivation, len(items))
+		}
 		for i, it := range items {
 			if err := r.DerivedFrom[i].UnmarshalJSON(it); err != nil {
 				return err
@@ -374,7 +393,9 @@ func (r *Record) UnmarshalJSON(data []byte) error {
 		if err := json.Unmarshal(raw, &items); err != nil || items == nil {
 			return refuse("marks", "not a list")
 		}
-		r.Marks = make([]Mark, len(items))
+		if len(items) > 0 {
+			r.Marks = make([]Mark, len(items))
+		}
 		for i, it := range items {
 			if err := r.Marks[i].UnmarshalJSON(it); err != nil {
 				return err
@@ -407,7 +428,7 @@ func (d *Derivation) UnmarshalJSON(data []byte) error {
 	if _, err := readString(m, "kind", "kind", &d.Kind); err != nil {
 		return err
 	}
-	if d.hasNote, err = readString(m, "note", "note", &d.Note); err != nil {
+	if _, err := readString(m, "note", "note", &d.Note); err != nil {
 		return err
 	}
 	if len(m) > 0 {
@@ -444,16 +465,14 @@ func (s *Signature) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	*s = Signature{present: map[string]bool{}}
+	*s = Signature{}
 	for _, f := range []struct {
 		key string
 		dst *string
 	}{{"@type", &s.Type}, {"sigType", &s.SigType}, {"publicKey", &s.PublicKey}, {"sig", &s.Sig}} {
-		ok, err := readString(m, f.key, "signature", f.dst)
-		if err != nil {
+		if _, err := readString(m, f.key, "signature", f.dst); err != nil {
 			return err
 		}
-		s.present[f.key] = ok
 	}
 	if raw, ok := m["signedFields"]; ok {
 		delete(m, "signedFields")
@@ -533,27 +552,31 @@ func marshalNoHTML(v any) ([]byte, error) {
 // Marshaler's output, which is the same JSON value.
 func (r Record) MarshalJSON() ([]byte, error) {
 	o := newObject()
-	str := func(key, v string, always bool) {
-		if v != "" || always || r.present[key] {
+	// an empty free-text field is absent; @type, license, visibility and
+	// verdict read as "" are written back as "" (and refused on re-read)
+	str := func(key, v string) {
+		if v != "" || r.present[key] {
 			o.put(key, v)
 		}
 	}
-	str("@context", r.Context, false)
-	str("@type", r.Type, false)
-	str("modelCID", r.ModelCID, false)
+	if len(r.Context) > 0 {
+		o.put("@context", r.Context)
+	}
+	str("@type", r.Type)
+	str("modelCID", r.ModelCID)
 	if len(r.Model) > 0 {
 		o.put("model", r.Model)
 	}
-	if r.DerivedFrom != nil {
+	if len(r.DerivedFrom) > 0 {
 		o.put("derivedFrom", r.DerivedFrom)
 	}
-	str("madeWith", r.MadeWith, false)
-	str("license", r.License, false)
-	str("visibility", r.Visibility, false)
-	str("author", r.Author, false)
-	str("verdict", r.Verdict, false)
-	str("judgedBy", r.JudgedBy, false)
-	if r.Marks != nil {
+	str("madeWith", r.MadeWith)
+	str("license", r.License)
+	str("visibility", r.Visibility)
+	str("author", r.Author)
+	str("verdict", r.Verdict)
+	str("judgedBy", r.JudgedBy)
+	if len(r.Marks) > 0 {
 		o.put("marks", r.Marks)
 	}
 	if r.Signature != nil {
@@ -568,7 +591,7 @@ func (d Derivation) MarshalJSON() ([]byte, error) {
 	o := newObject()
 	o.put("cid", d.CID)
 	o.put("kind", d.Kind)
-	if d.Note != "" || d.hasNote {
+	if d.Note != "" {
 		o.put("note", d.Note)
 	}
 	o.extras(d.Extra)
@@ -591,7 +614,7 @@ func (s Signature) MarshalJSON() ([]byte, error) {
 	for _, f := range []struct{ key, v string }{
 		{"@type", s.Type}, {"sigType", s.SigType}, {"publicKey", s.PublicKey}, {"sig", s.Sig},
 	} {
-		if f.v != "" || s.present[f.key] {
+		if f.v != "" {
 			o.put(f.key, f.v)
 		}
 	}

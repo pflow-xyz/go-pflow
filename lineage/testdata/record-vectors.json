@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Conformance vectors for the pflow model record (lineage, licence, verdict, marks). Each vector's input is read, defaulted and validated; normalized is the record written back; signingPayload is the exact UTF-8 text a signature covers (RFC 8785 JCS of the signed fields). A vector with error must be refused, and error names the field at fault. CC0-1.0.",
+  "description": "Conformance vectors for the pflow model record (lineage, licence, verdict, marks). Each vector's input is read, defaulted and validated; normalized is the record written back; signingPayload is the exact UTF-8 text a signature covers (RFC 8785 JCS of the signed fields). A vector with error must be refused, and error names the field at fault. Length limits (madeWith 200, mark note 2000) count Unicode code points. When several things are wrong, which field is named first is not specified. CC0-1.0.",
   "defaultSignedFields": [
     "modelCID",
     "derivedFrom",
@@ -349,6 +349,239 @@
       },
       "note": "a model is a fork of one model (ns:forkOf is functional)",
       "error": "derivedFrom"
+    },
+    {
+      "name": "empty-optional-strings-are-absent",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "madeWith": "",
+        "author": "",
+        "judgedBy": "",
+        "derivedFrom": [
+          {
+            "cid": "zb2rhe5P4gXftAwvA4eXQ5HJwsER2owDyS9sKaQRRVQPn93bA",
+            "kind": "fork",
+            "note": ""
+          }
+        ]
+      },
+      "note": "an empty madeWith, author, judgedBy or edge note reads as absent and is not written back",
+      "normalized": {
+        "@context": "https://pflow.xyz/schema",
+        "@type": "ModelRecord",
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "derivedFrom": [
+          {
+            "cid": "zb2rhe5P4gXftAwvA4eXQ5HJwsER2owDyS9sKaQRRVQPn93bA",
+            "kind": "fork"
+          }
+        ],
+        "license": "CC0-1.0",
+        "visibility": "public"
+      },
+      "signingPayload": "{\"derivedFrom\":[{\"cid\":\"zb2rhe5P4gXftAwvA4eXQ5HJwsER2owDyS9sKaQRRVQPn93bA\",\"kind\":\"fork\"}],\"license\":\"CC0-1.0\",\"modelCID\":\"zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc\",\"visibility\":\"public\"}"
+    },
+    {
+      "name": "empty-lists-are-absent",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "derivedFrom": [],
+        "marks": []
+      },
+      "note": "an empty derivedFrom or marks list reads as absent",
+      "normalized": {
+        "@context": "https://pflow.xyz/schema",
+        "@type": "ModelRecord",
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "license": "CC0-1.0",
+        "visibility": "public"
+      },
+      "signingPayload": "{\"license\":\"CC0-1.0\",\"modelCID\":\"zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc\",\"visibility\":\"public\"}"
+    },
+    {
+      "name": "context-kept",
+      "input": {
+        "@context": [
+          "https://pflow.xyz/schema",
+          {
+            "ex": "https://example.org/"
+          }
+        ],
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc"
+      },
+      "note": "a record's own @context is kept; https://pflow.xyz/schema is written only when there is none",
+      "normalized": {
+        "@context": [
+          "https://pflow.xyz/schema",
+          {
+            "ex": "https://example.org/"
+          }
+        ],
+        "@type": "ModelRecord",
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "license": "CC0-1.0",
+        "visibility": "public"
+      },
+      "signingPayload": "{\"license\":\"CC0-1.0\",\"modelCID\":\"zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc\",\"visibility\":\"public\"}"
+    },
+    {
+      "name": "unknown-keys-kept",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "derivedFrom": [
+          {
+            "cid": "zb2rhe5P4gXftAwvA4eXQ5HJwsER2owDyS9sKaQRRVQPn93bA",
+            "kind": "graft",
+            "x-part": "payment"
+          }
+        ],
+        "marks": [
+          {
+            "target": "p1",
+            "targetKind": "place",
+            "note": "n",
+            "x-color": "red"
+          }
+        ],
+        "x-later": {
+          "a": [
+            1,
+            2
+          ]
+        }
+      },
+      "note": "unknown keys are kept at every level and written back; they are signed only as part of a signed field (here derivedFrom carries x-part)",
+      "normalized": {
+        "@context": "https://pflow.xyz/schema",
+        "@type": "ModelRecord",
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "derivedFrom": [
+          {
+            "cid": "zb2rhe5P4gXftAwvA4eXQ5HJwsER2owDyS9sKaQRRVQPn93bA",
+            "kind": "graft",
+            "x-part": "payment"
+          }
+        ],
+        "marks": [
+          {
+            "target": "p1",
+            "targetKind": "place",
+            "note": "n",
+            "x-color": "red"
+          }
+        ],
+        "license": "CC0-1.0",
+        "visibility": "public",
+        "x-later": {
+          "a": [
+            1,
+            2
+          ]
+        }
+      },
+      "signingPayload": "{\"derivedFrom\":[{\"cid\":\"zb2rhe5P4gXftAwvA4eXQ5HJwsER2owDyS9sKaQRRVQPn93bA\",\"kind\":\"graft\",\"x-part\":\"payment\"}],\"license\":\"CC0-1.0\",\"modelCID\":\"zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc\",\"visibility\":\"public\"}"
+    },
+    {
+      "name": "license-empty-refused",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "license": ""
+      },
+      "note": "",
+      "error": "license"
+    },
+    {
+      "name": "visibility-empty-refused",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "visibility": ""
+      },
+      "note": "",
+      "error": "visibility"
+    },
+    {
+      "name": "verdict-empty-refused",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "verdict": ""
+      },
+      "note": "to clear a verdict, leave it out",
+      "error": "verdict"
+    },
+    {
+      "name": "null-field-refused",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "madeWith": null
+      },
+      "note": "a known field that is null is refused, naming the field",
+      "error": "madeWith"
+    },
+    {
+      "name": "signed-fields-empty-refused",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "signature": {
+          "sigType": "ed25519",
+          "publicKey": "00",
+          "sig": "00",
+          "signedFields": []
+        }
+      },
+      "note": "a signature over no fields is refused",
+      "error": "signature"
+    },
+    {
+      "name": "mark-empty-target-refused",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "marks": [
+          {
+            "target": "",
+            "targetKind": "place",
+            "note": "n"
+          }
+        ]
+      },
+      "note": "",
+      "error": "target"
+    },
+    {
+      "name": "mark-empty-note-refused",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "marks": [
+          {
+            "target": "p1",
+            "targetKind": "place",
+            "note": ""
+          }
+        ]
+      },
+      "note": "",
+      "error": "note"
+    },
+    {
+      "name": "missing-kind-refused",
+      "input": {
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc",
+        "derivedFrom": [
+          {
+            "cid": "zb2rhe5P4gXftAwvA4eXQ5HJwsER2owDyS9sKaQRRVQPn93bA"
+          }
+        ]
+      },
+      "note": "",
+      "error": "kind"
+    },
+    {
+      "name": "wrong-type-refused",
+      "input": {
+        "@type": "PetriNet",
+        "modelCID": "zb2rhkZx5wMs1MYjM4VfBLYW3JNtmrR8BqrAHcG9RxgPTyQSc"
+      },
+      "note": "",
+      "error": "@type"
     }
   ]
 }
