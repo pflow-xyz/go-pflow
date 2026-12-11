@@ -1,0 +1,15 @@
+Content licence
+
+The code in this repository is under the MIT licence in LICENSE.
+
+Everything else that is content rather than code is dedicated to the public
+domain under CC0 1.0 Universal:
+
+- the example models (the examples/ directory)
+- the text of the documentation (the docs/ directory and the Markdown files)
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Where a file under those directories carries its own licence notice, that
+notice applies to it instead.
