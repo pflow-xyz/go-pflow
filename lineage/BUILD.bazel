@@ -1,0 +1,22 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "lineage",
+    srcs = [
+        "cid.go",
+        "jcs.go",
+        "license.go",
+        "record.go",
+    ],
+    importpath = "github.com/pflow-xyz/go-pflow/lineage",
+    visibility = ["//visibility:public"],
+    deps = ["//composite"],
+)
+
+go_test(
+    name = "lineage_test",
+    srcs = ["lineage_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":lineage"],
+    deps = ["//composite"],
+)
