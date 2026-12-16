@@ -176,6 +176,7 @@ type ConstraintInfo struct {
 
 func displayPuzzleInfo(model *SudokuModel, size, blockSize int, colored, ode bool) {
 	// Determine model type
+	// "ColoredPetriNet" is the @type older generated files carry.
 	isColored := model.Type == "ColoredPetriNet" || model.Colors != nil
 	isODE := model.Puzzle.ODECompatible || ode
 

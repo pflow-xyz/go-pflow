@@ -29,11 +29,11 @@
     "x": "https://pflow.xyz/schema#x",
     "y": "https://pflow.xyz/schema#y"
   },
-  "@type": "ColoredPetriNet",
+  "@type": "PetriNet",
   "@version": "1.1",
   "arcs": [
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "place_digit",
       "target": "solved",
       "weight": [

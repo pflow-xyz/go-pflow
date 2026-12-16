@@ -61,6 +61,7 @@ use_repo(
     "com_github_consensys_gnark_crypto",
     "com_github_google_uuid",
     "com_github_holiman_uint256",
+    "com_github_santhosh_tekuri_jsonschema_v6",
     "dev_cel_cel_go",
     "org_modernc_sqlite",
 )

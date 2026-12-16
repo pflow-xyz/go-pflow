@@ -25,6 +25,19 @@ stage-expansion and schedules landing in the engine.
   contract pflow-rs's `pflow-rewrite` is held to by CID. Tic-tac-toe with
   read-arc win claims: 7144 states on both sides.
 
+- **`parser`: held to the net JSON Schema** (https://pflow.xyz/schema/net.json,
+  written in pflow-xyz; vendored with its shared vectors under
+  `parser/testdata/net-schema/`, sha256-pinned in `LOCK`). `net_schema_test.go`
+  replays the vectors, checks that `ToJSON` writes only valid nets, reads
+  `json.go`'s source so `FromJSON`/`ToJSON` use no key the schema lacks (and
+  names the schema keys they ignore: `rate`, `offset`, `description`, `guard`,
+  `@type` and the top-level JSON-LD keys), and validates every net in the
+  repository. Test-only dependency: `github.com/santhosh-tekuri/jsonschema/v6`
+  (Apache-2.0). Three examples moved to the format the schema states:
+  `examples/basic/sir_model.json` writes its counts and weights as vectors, and
+  the sudoku generator and files type a net `PetriNet` (not `ColoredPetriNet`)
+  and an arc `Arrow` (not `Arc`), as the editor requires.
+
 - **`cel`: conformance v6, the net is the oracle** (byte-identical with
   pflow-rs; sha256 `6b276b4b...d52f8d`). The file gains `traces` (bounded
   reachability paths, each step's verdict and marking from the net's firing
