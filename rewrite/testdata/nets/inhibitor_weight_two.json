@@ -1,0 +1,149 @@
+{
+  "@context": "https://pflow.xyz/schema",
+  "@type": "PetriNet",
+  "@version": "1.1",
+  "arcs": [
+    {
+      "@type": "Arrow",
+      "source": "slots",
+      "target": "fill",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "fill",
+      "target": "buf",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "buf",
+      "target": "drain",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "drain",
+      "target": "slots",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "on",
+      "target": "quiet",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "quiet",
+      "target": "off",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "buf",
+      "target": "quiet",
+      "weight": [
+        2
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "off",
+      "target": "wake",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "wake",
+      "target": "on",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "buf",
+      "target": "wake",
+      "weight": [
+        4
+      ]
+    }
+  ],
+  "name": "weight-2 inhibitor",
+  "places": {
+    "buf": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 300,
+      "y": 100
+    },
+    "off": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 300,
+      "y": 300
+    },
+    "on": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 100,
+      "y": 300
+    },
+    "slots": {
+      "@type": "Place",
+      "initial": [
+        3
+      ],
+      "x": 100,
+      "y": 100
+    }
+  },
+  "token": [
+    "https://pflow.xyz/tokens/black"
+  ],
+  "transitions": {
+    "drain": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 140
+    },
+    "fill": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 60
+    },
+    "quiet": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 260
+    },
+    "wake": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 340
+    }
+  }
+}

@@ -7,6 +7,24 @@ stage-expansion and schedules landing in the engine.
 
 ## Unreleased
 
+- **`rewrite`: read and inhibitor arcs out, ordinary arcs in, each rewrite
+  checked.** `ReadToLoop` turns a read arc into a consume/produce loop merged
+  with the transition's arcs on the place (interleaving semantics only, not
+  step semantics); `InhibitorToComplement` adds a complement place
+  `<p>__bar` (initial k − m0(p), netted mirror arcs, so p + p__bar = k is a
+  P-invariant) for an inhibited place with a bound k from its capacity or a
+  semi-positive P-invariant, replaces `m(p) < w` by a read of `p__bar` with
+  weight k − w + 1, then loops every read; an inhibited place with no bound
+  is refused (`UnboundedError`). `Rewrite` does both and returns the net, the
+  mapping back to the original and a report of every arc and bound.
+  `CheckRewrite` builds both reachability graphs and checks the projection
+  onto the original places is a bijection matching them edge for edge
+  (verdict bisimilar, differ with a replayable counterexample, or
+  inconclusive at the state budget). `RewriteDocument` does it on the
+  editor's JSON-LD and seals the result; `testdata/golden.json` is the
+  contract pflow-rs's `pflow-rewrite` is held to by CID. Tic-tac-toe with
+  read-arc win claims: 7144 states on both sides.
+
 - **`cel`: conformance v6, the net is the oracle** (byte-identical with
   pflow-rs; sha256 `6b276b4b...d52f8d`). The file gains `traces` (bounded
   reachability paths, each step's verdict and marking from the net's firing

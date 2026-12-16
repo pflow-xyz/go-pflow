@@ -1,0 +1,79 @@
+{
+  "@context": "https://pflow.xyz/schema",
+  "@type": "PetriNet",
+  "@version": "1.1",
+  "arcs": [
+    {
+      "@type": "Arrow",
+      "source": "arrive",
+      "target": "q",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "q",
+      "target": "serve",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "q",
+      "target": "idle",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "idle",
+      "target": "ticks",
+      "weight": [
+        1
+      ]
+    }
+  ],
+  "name": "inhibitor on an unbounded place",
+  "places": {
+    "q": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 100,
+      "y": 100
+    },
+    "ticks": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 300,
+      "y": 100
+    }
+  },
+  "token": [
+    "https://pflow.xyz/tokens/black"
+  ],
+  "transitions": {
+    "arrive": {
+      "@type": "Transition",
+      "x": 40,
+      "y": 100
+    },
+    "idle": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 160
+    },
+    "serve": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 40
+    }
+  }
+}

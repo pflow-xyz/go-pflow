@@ -1,0 +1,33 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "rewrite",
+    srcs = [
+        "check.go",
+        "document.go",
+        "rewrite.go",
+    ],
+    importpath = "github.com/pflow-xyz/go-pflow/rewrite",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//composite",
+        "//parser",
+        "//petri",
+        "//reachability",
+    ],
+)
+
+go_test(
+    name = "rewrite_test",
+    srcs = [
+        "fixtures_test.go",
+        "rewrite_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":rewrite"],
+    deps = [
+        "//composite",
+        "//petri",
+        "//reachability",
+    ],
+)

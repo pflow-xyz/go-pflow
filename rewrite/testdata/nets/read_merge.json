@@ -1,0 +1,105 @@
+{
+  "@context": "https://pflow.xyz/schema",
+  "@type": "PetriNet",
+  "@version": "1.1",
+  "arcs": [
+    {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "take",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "take",
+      "target": "p",
+      "weight": [
+        2
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "take",
+      "target": "q",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "q",
+      "target": "give",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "give",
+      "target": "p",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "peek",
+      "target": "q",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "peek",
+      "target": "p",
+      "weight": [
+        3
+      ]
+    }
+  ],
+  "name": "read arc merged with a consume arc",
+  "places": {
+    "p": {
+      "@type": "Place",
+      "initial": [
+        3
+      ],
+      "x": 100,
+      "y": 100
+    },
+    "q": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 300,
+      "y": 100
+    }
+  },
+  "token": [
+    "https://pflow.xyz/tokens/black"
+  ],
+  "transitions": {
+    "give": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 140
+    },
+    "peek": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 220
+    },
+    "take": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 60
+    }
+  }
+}

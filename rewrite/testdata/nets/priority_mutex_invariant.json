@@ -1,0 +1,238 @@
+{
+  "@context": "https://pflow.xyz/schema",
+  "@type": "PetriNet",
+  "@version": "1.1",
+  "arcs": [
+    {
+      "@type": "Arrow",
+      "source": "hi_idle",
+      "target": "hi_request",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "hi_request",
+      "target": "hi_wait",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "hi_wait",
+      "target": "hi_enter",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "mutex",
+      "target": "hi_enter",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "hi_enter",
+      "target": "hi_cs",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "hi_cs",
+      "target": "hi_exit",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "hi_exit",
+      "target": "hi_idle",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "hi_exit",
+      "target": "mutex",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "lo_idle",
+      "target": "lo_request",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "lo_request",
+      "target": "lo_wait",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "lo_wait",
+      "target": "lo_enter",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "mutex",
+      "target": "lo_enter",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "lo_enter",
+      "target": "lo_cs",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "hi_wait",
+      "target": "lo_enter",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "lo_cs",
+      "target": "lo_exit",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "lo_exit",
+      "target": "lo_idle",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "lo_exit",
+      "target": "mutex",
+      "weight": [
+        1
+      ]
+    }
+  ],
+  "name": "priority mutex (bound from a P-invariant)",
+  "places": {
+    "hi_cs": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 300,
+      "y": 100
+    },
+    "hi_idle": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 100,
+      "y": 100
+    },
+    "hi_wait": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 200,
+      "y": 100
+    },
+    "lo_cs": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 300,
+      "y": 300
+    },
+    "lo_idle": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 100,
+      "y": 300
+    },
+    "lo_wait": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 200,
+      "y": 300
+    },
+    "mutex": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 300,
+      "y": 200
+    }
+  },
+  "token": [
+    "https://pflow.xyz/tokens/black"
+  ],
+  "transitions": {
+    "hi_enter": {
+      "@type": "Transition",
+      "x": 250,
+      "y": 60
+    },
+    "hi_exit": {
+      "@type": "Transition",
+      "x": 350,
+      "y": 60
+    },
+    "hi_request": {
+      "@type": "Transition",
+      "x": 150,
+      "y": 60
+    },
+    "lo_enter": {
+      "@type": "Transition",
+      "x": 250,
+      "y": 340
+    },
+    "lo_exit": {
+      "@type": "Transition",
+      "x": 350,
+      "y": 340
+    },
+    "lo_request": {
+      "@type": "Transition",
+      "x": 150,
+      "y": 340
+    }
+  }
+}
