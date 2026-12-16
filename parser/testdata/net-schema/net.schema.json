@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pflow.xyz/schema/net.json",
+  "title": "pflow net",
+  "description": "A Petri net document as the pflow.xyz editor, go-pflow and pflow-rs read and write it: the JSON-LD whose @context is https://pflow.xyz/schema. Places and transitions are objects keyed by id; arcs join a place and a transition. Token counts, capacities and arc weights are per-colour vectors, one component per entry of `token`. JSON Schema cannot state everything a valid net needs; these are checked by the editor's validator (public/petri-validate.js) and the engines instead: every arc end names a declared place or transition, an arc joins a place and a transition (never two of a kind), no id is both a place and a transition, and no initial component exceeds a positive capacity component.",
+  "$comment": "Dedicated to the public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Source: pflow-xyz public/net.schema.json; docs/net-schema.md says what each choice follows and how the schema is held to the engines.",
+  "type": "object",
+  "required": [
+    "places",
+    "transitions",
+    "arcs"
+  ],
+  "properties": {
+    "@context": {
+      "description": "The JSON-LD context. Nets name https://pflow.xyz/schema; JSON-LD also allows an inline context object or a list of contexts.",
+      "anyOf": [
+        {
+          "const": "https://pflow.xyz/schema"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "object"
+            ]
+          }
+        }
+      ]
+    },
+    "@type": {
+      "description": "PetriNet, or the net type go-pflow's metamodel classifies the net as. The type says what the net models, not how it fires.",
+      "enum": [
+        "PetriNet",
+        "WorkflowNet",
+        "ResourceNet",
+        "GameNet",
+        "ComputationNet",
+        "ClassificationNet"
+      ]
+    },
+    "@version": {
+      "description": "The JSON-LD processing version the editor writes (\"1.1\").",
+      "type": "string"
+    },
+    "@id": {
+      "description": "The net's content identifier (CIDv1). It is left out of the net's own CID preimage.",
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "author": {
+      "description": "A schema.org Person, as the server writes it; older nets carry a string.",
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "token": {
+      "description": "The token colours, as type IRIs (https://pflow.xyz/tokens/black by default). An ordered list: component i of every initial, capacity and weight vector counts colour i. Missing means one black token; an empty list means plain, uncoloured tokens.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "parents": {
+      "description": "Lineage: the CIDs of the nets this one was derived from, newest first. Part of the CID, and ordered.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "places": {
+      "description": "The places, keyed by id.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/NodeId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Place"
+      }
+    },
+    "transitions": {
+      "description": "The transitions, keyed by id. An id names one node: a place and a transition never share it.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/NodeId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Transition"
+      }
+    },
+    "arcs": {
+      "description": "The arcs, in order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Arc"
+      }
+    },
+    "goals": {
+      "description": "Declared reachability targets: markings the net is meant to reach.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Goal"
+      }
+    },
+    "views": {
+      "description": "Named projections of the net (sim.pflow.xyz's views).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/View"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "NodeId": {
+      "description": "A place or transition id: any non-blank string except the three names JavaScript objects reserve.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "not": {
+        "enum": [
+          "__proto__",
+          "constructor",
+          "prototype"
+        ]
+      }
+    },
+    "Label": {
+      "description": "A display label: one line, 1 to 100 characters, not blank.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[^\\r\\n]*[^\\s][^\\r\\n]*$"
+    },
+    "Count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "Place": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "Place"
+        },
+        "label": {
+          "$ref": "#/$defs/Label"
+        },
+        "description": {
+          "type": "string"
+        },
+        "initial": {
+          "description": "The initial marking, one component per token colour. Missing means [0]. Discrete firing reads whole numbers; the ODE engines also read and write fractional amounts.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "capacity": {
+          "description": "The capacity, one component per token colour. 0 and null both mean unbounded; missing means unbounded.",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Count"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "x": {
+          "description": "Canvas position.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Canvas position.",
+          "type": "number"
+        },
+        "offset": {
+          "description": "The editor's index of the place in its vectors.",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Transition": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "Transition"
+        },
+        "label": {
+          "$ref": "#/$defs/Label"
+        },
+        "description": {
+          "type": "string"
+        },
+        "x": {
+          "description": "Canvas position.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Canvas position.",
+          "type": "number"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "role": {
+          "description": "The transition's role class (\"default\" when missing); game nets name the player who fires it.",
+          "type": "string"
+        },
+        "rate": {
+          "description": "The mass-action rate the ODE, SSA and SDE engines use. Missing means 1.",
+          "type": "number",
+          "minimum": 0
+        },
+        "guard": {
+          "description": "A guard expression over place ids. shape_cid reads it as part of the net's shape. No firing engine evaluates it here: go-pflow's and pflow-rs's readers drop it, so the net fires as if unguarded.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Arc": {
+      "description": "An arc from a place to a transition (an input) or from a transition to a place (an output).",
+      "type": "object",
+      "required": [
+        "source",
+        "target"
+      ],
+      "properties": {
+        "@type": {
+          "const": "Arrow"
+        },
+        "source": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "target": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "weight": {
+          "description": "Tokens moved per firing, one component per token colour. Missing means [1]. A component of 0 means the colour is not involved (an all-zero vector reads as weight 1 in go-pflow and pflow-rs; see docs/net-schema.md).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Count"
+          }
+        },
+        "inhibitTransition": {
+          "description": "On a place-to-transition arc: an inhibitor, so the transition is enabled only while the place holds fewer tokens than the weight. On a transition-to-place arc: a read (test) arc, so the transition needs at least the weight in the place and moves none. Missing means false.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Goal": {
+      "type": "object",
+      "required": [
+        "to"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/Label"
+        },
+        "to": {
+          "description": "The target marking: a token count for each place named.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/NodeId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Count"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "View": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]+$"
+        },
+        "role": {
+          "enum": [
+            "",
+            "board",
+            "dashboard",
+            "controls",
+            "advisor",
+            "trust",
+            "log"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

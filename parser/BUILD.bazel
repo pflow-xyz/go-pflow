@@ -23,9 +23,11 @@ go_test(
         "fuzz_test.go",
         "json_test.go",
         "model_test.go",
+        "net_schema_test.go",
         "pnml_test.go",
     ],
-    data = glob(["testdata/**"]),
+    # json.go: TestNetSchemaReaderVocabulary reads the reader's source.
+    data = glob(["testdata/**"]) + ["json.go"],
     embed = [":parser"],
     deps = [
         "//metamodel",
@@ -34,5 +36,6 @@ go_test(
         "//reachability",
         "//stochastic",
         "//verify",
+        "@com_github_santhosh_tekuri_jsonschema_v6//:jsonschema",
     ],
 )
