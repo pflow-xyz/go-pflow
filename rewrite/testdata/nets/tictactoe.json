@@ -1,0 +1,1697 @@
+{
+  "@context": "https://pflow.xyz/schema",
+  "@type": "PetriNet",
+  "@version": "1.1",
+  "arcs": [
+    {
+      "@type": "Arrow",
+      "source": "e00",
+      "target": "xm_00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_00",
+      "target": "x00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_00",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e00",
+      "target": "om_00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_00",
+      "target": "o00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_00",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e01",
+      "target": "xm_01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_01",
+      "target": "x01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_01",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e01",
+      "target": "om_01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_01",
+      "target": "o01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_01",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e02",
+      "target": "xm_02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_02",
+      "target": "x02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_02",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e02",
+      "target": "om_02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_02",
+      "target": "o02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_02",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e10",
+      "target": "xm_10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_10",
+      "target": "x10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_10",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e10",
+      "target": "om_10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_10",
+      "target": "o10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_10",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e11",
+      "target": "xm_11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_11",
+      "target": "x11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_11",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e11",
+      "target": "om_11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_11",
+      "target": "o11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_11",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e12",
+      "target": "xm_12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_12",
+      "target": "x12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_12",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e12",
+      "target": "om_12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_12",
+      "target": "o12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_12",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e20",
+      "target": "xm_20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_20",
+      "target": "x20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_20",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e20",
+      "target": "om_20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_20",
+      "target": "o20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_20",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e21",
+      "target": "xm_21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_21",
+      "target": "x21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_21",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e21",
+      "target": "om_21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_21",
+      "target": "o21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_21",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e22",
+      "target": "xm_22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "xm_22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_22",
+      "target": "x22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xm_22",
+      "target": "o_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "e22",
+      "target": "om_22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "om_22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_22",
+      "target": "o22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "om_22",
+      "target": "x_turn",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r0",
+      "target": "x00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r0",
+      "target": "o00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r0",
+      "target": "x01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r0",
+      "target": "o01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r0",
+      "target": "x02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r0",
+      "target": "o02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "xwin_r0",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xwin_r0",
+      "target": "win_x",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "owin_r0",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "owin_r0",
+      "target": "win_o",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c0",
+      "target": "x00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c0",
+      "target": "o00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c0",
+      "target": "x10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c0",
+      "target": "o10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c0",
+      "target": "x20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c0",
+      "target": "o20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "xwin_c0",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xwin_c0",
+      "target": "win_x",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "owin_c0",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "owin_c0",
+      "target": "win_o",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r1",
+      "target": "x10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r1",
+      "target": "o10",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r1",
+      "target": "x11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r1",
+      "target": "o11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r1",
+      "target": "x12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r1",
+      "target": "o12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "xwin_r1",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xwin_r1",
+      "target": "win_x",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "owin_r1",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "owin_r1",
+      "target": "win_o",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c1",
+      "target": "x01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c1",
+      "target": "o01",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c1",
+      "target": "x11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c1",
+      "target": "o11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c1",
+      "target": "x21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c1",
+      "target": "o21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "xwin_c1",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xwin_c1",
+      "target": "win_x",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "owin_c1",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "owin_c1",
+      "target": "win_o",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r2",
+      "target": "x20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r2",
+      "target": "o20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r2",
+      "target": "x21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r2",
+      "target": "o21",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_r2",
+      "target": "x22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_r2",
+      "target": "o22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "xwin_r2",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xwin_r2",
+      "target": "win_x",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "owin_r2",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "owin_r2",
+      "target": "win_o",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c2",
+      "target": "x02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c2",
+      "target": "o02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c2",
+      "target": "x12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c2",
+      "target": "o12",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_c2",
+      "target": "x22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_c2",
+      "target": "o22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "xwin_c2",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xwin_c2",
+      "target": "win_x",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "owin_c2",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "owin_c2",
+      "target": "win_o",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_d0",
+      "target": "x00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_d0",
+      "target": "o00",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_d0",
+      "target": "x11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_d0",
+      "target": "o11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_d0",
+      "target": "x22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_d0",
+      "target": "o22",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "xwin_d0",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xwin_d0",
+      "target": "win_x",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "owin_d0",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "owin_d0",
+      "target": "win_o",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_d1",
+      "target": "x02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_d1",
+      "target": "o02",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_d1",
+      "target": "x11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_d1",
+      "target": "o11",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "xwin_d1",
+      "target": "x20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "owin_d1",
+      "target": "o20",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "o_turn",
+      "target": "xwin_d1",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "xwin_d1",
+      "target": "win_x",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "x_turn",
+      "target": "owin_d1",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "owin_d1",
+      "target": "win_o",
+      "weight": [
+        1
+      ]
+    }
+  ],
+  "name": "tic-tac-toe",
+  "places": {
+    "e00": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 100,
+      "y": 100
+    },
+    "e01": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 180,
+      "y": 100
+    },
+    "e02": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 260,
+      "y": 100
+    },
+    "e10": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 100,
+      "y": 180
+    },
+    "e11": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 180,
+      "y": 180
+    },
+    "e12": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 260,
+      "y": 180
+    },
+    "e20": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 100,
+      "y": 260
+    },
+    "e21": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 180,
+      "y": 260
+    },
+    "e22": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 260,
+      "y": 260
+    },
+    "o00": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 700,
+      "y": 100
+    },
+    "o01": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 780,
+      "y": 100
+    },
+    "o02": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 860,
+      "y": 100
+    },
+    "o10": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 700,
+      "y": 180
+    },
+    "o11": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 780,
+      "y": 180
+    },
+    "o12": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 860,
+      "y": 180
+    },
+    "o20": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 700,
+      "y": 260
+    },
+    "o21": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 780,
+      "y": 260
+    },
+    "o22": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 860,
+      "y": 260
+    },
+    "o_turn": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 180,
+      "y": 400
+    },
+    "win_o": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 180,
+      "y": 700
+    },
+    "win_x": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 100,
+      "y": 700
+    },
+    "x00": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 400,
+      "y": 100
+    },
+    "x01": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 480,
+      "y": 100
+    },
+    "x02": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 560,
+      "y": 100
+    },
+    "x10": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 400,
+      "y": 180
+    },
+    "x11": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 480,
+      "y": 180
+    },
+    "x12": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 560,
+      "y": 180
+    },
+    "x20": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 400,
+      "y": 260
+    },
+    "x21": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 480,
+      "y": 260
+    },
+    "x22": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 560,
+      "y": 260
+    },
+    "x_turn": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 100,
+      "y": 400
+    }
+  },
+  "token": [
+    "https://pflow.xyz/tokens/black"
+  ],
+  "transitions": {
+    "om_00": {
+      "@type": "Transition",
+      "x": 700,
+      "y": 440
+    },
+    "om_01": {
+      "@type": "Transition",
+      "x": 780,
+      "y": 440
+    },
+    "om_02": {
+      "@type": "Transition",
+      "x": 860,
+      "y": 440
+    },
+    "om_10": {
+      "@type": "Transition",
+      "x": 700,
+      "y": 520
+    },
+    "om_11": {
+      "@type": "Transition",
+      "x": 780,
+      "y": 520
+    },
+    "om_12": {
+      "@type": "Transition",
+      "x": 860,
+      "y": 520
+    },
+    "om_20": {
+      "@type": "Transition",
+      "x": 700,
+      "y": 600
+    },
+    "om_21": {
+      "@type": "Transition",
+      "x": 780,
+      "y": 600
+    },
+    "om_22": {
+      "@type": "Transition",
+      "x": 860,
+      "y": 600
+    },
+    "owin_c0": {
+      "@type": "Transition",
+      "x": 160,
+      "y": 620
+    },
+    "owin_c1": {
+      "@type": "Transition",
+      "x": 280,
+      "y": 620
+    },
+    "owin_c2": {
+      "@type": "Transition",
+      "x": 400,
+      "y": 620
+    },
+    "owin_d0": {
+      "@type": "Transition",
+      "x": 460,
+      "y": 620
+    },
+    "owin_d1": {
+      "@type": "Transition",
+      "x": 520,
+      "y": 620
+    },
+    "owin_r0": {
+      "@type": "Transition",
+      "x": 100,
+      "y": 620
+    },
+    "owin_r1": {
+      "@type": "Transition",
+      "x": 220,
+      "y": 620
+    },
+    "owin_r2": {
+      "@type": "Transition",
+      "x": 340,
+      "y": 620
+    },
+    "xm_00": {
+      "@type": "Transition",
+      "x": 400,
+      "y": 440
+    },
+    "xm_01": {
+      "@type": "Transition",
+      "x": 480,
+      "y": 440
+    },
+    "xm_02": {
+      "@type": "Transition",
+      "x": 560,
+      "y": 440
+    },
+    "xm_10": {
+      "@type": "Transition",
+      "x": 400,
+      "y": 520
+    },
+    "xm_11": {
+      "@type": "Transition",
+      "x": 480,
+      "y": 520
+    },
+    "xm_12": {
+      "@type": "Transition",
+      "x": 560,
+      "y": 520
+    },
+    "xm_20": {
+      "@type": "Transition",
+      "x": 400,
+      "y": 600
+    },
+    "xm_21": {
+      "@type": "Transition",
+      "x": 480,
+      "y": 600
+    },
+    "xm_22": {
+      "@type": "Transition",
+      "x": 560,
+      "y": 600
+    },
+    "xwin_c0": {
+      "@type": "Transition",
+      "x": 160,
+      "y": 560
+    },
+    "xwin_c1": {
+      "@type": "Transition",
+      "x": 280,
+      "y": 560
+    },
+    "xwin_c2": {
+      "@type": "Transition",
+      "x": 400,
+      "y": 560
+    },
+    "xwin_d0": {
+      "@type": "Transition",
+      "x": 460,
+      "y": 560
+    },
+    "xwin_d1": {
+      "@type": "Transition",
+      "x": 520,
+      "y": 560
+    },
+    "xwin_r0": {
+      "@type": "Transition",
+      "x": 100,
+      "y": 560
+    },
+    "xwin_r1": {
+      "@type": "Transition",
+      "x": 220,
+      "y": 560
+    },
+    "xwin_r2": {
+      "@type": "Transition",
+      "x": 340,
+      "y": 560
+    }
+  }
+}

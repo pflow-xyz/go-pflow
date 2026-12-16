@@ -1,0 +1,217 @@
+{
+  "@context": "https://pflow.xyz/schema",
+  "@type": "PetriNet",
+  "@version": "1.1",
+  "arcs": [
+    {
+      "@type": "Arrow",
+      "source": "urgent_arrive",
+      "target": "urgent",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "normal_arrive",
+      "target": "normal",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "urgent",
+      "target": "requeue",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "requeue",
+      "target": "urgent",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "urgent",
+      "target": "serve_u",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "server",
+      "target": "serve_u",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "serve_u",
+      "target": "busy_u",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "normal",
+      "target": "serve_n",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "server",
+      "target": "serve_n",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "serve_n",
+      "target": "busy_n",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "inhibitTransition": true,
+      "source": "urgent",
+      "target": "serve_n",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "busy_u",
+      "target": "done_u",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "done_u",
+      "target": "server",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "busy_n",
+      "target": "done_n",
+      "weight": [
+        1
+      ]
+    },
+    {
+      "@type": "Arrow",
+      "source": "done_n",
+      "target": "server",
+      "weight": [
+        1
+      ]
+    }
+  ],
+  "name": "priority queue (bound from a capacity)",
+  "places": {
+    "busy_n": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 400,
+      "y": 300
+    },
+    "busy_u": {
+      "@type": "Place",
+      "initial": [
+        0
+      ],
+      "x": 400,
+      "y": 100
+    },
+    "normal": {
+      "@type": "Place",
+      "capacity": [
+        3
+      ],
+      "initial": [
+        0
+      ],
+      "x": 100,
+      "y": 300
+    },
+    "server": {
+      "@type": "Place",
+      "initial": [
+        1
+      ],
+      "x": 300,
+      "y": 200
+    },
+    "urgent": {
+      "@type": "Place",
+      "capacity": [
+        2
+      ],
+      "initial": [
+        0
+      ],
+      "x": 100,
+      "y": 100
+    }
+  },
+  "token": [
+    "https://pflow.xyz/tokens/black"
+  ],
+  "transitions": {
+    "done_n": {
+      "@type": "Transition",
+      "x": 500,
+      "y": 300
+    },
+    "done_u": {
+      "@type": "Transition",
+      "x": 500,
+      "y": 100
+    },
+    "normal_arrive": {
+      "@type": "Transition",
+      "x": 40,
+      "y": 300
+    },
+    "requeue": {
+      "@type": "Transition",
+      "x": 100,
+      "y": 40
+    },
+    "serve_n": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 300
+    },
+    "serve_u": {
+      "@type": "Transition",
+      "x": 200,
+      "y": 100
+    },
+    "urgent_arrive": {
+      "@type": "Transition",
+      "x": 40,
+      "y": 100
+    }
+  }
+}
