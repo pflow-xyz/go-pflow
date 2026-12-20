@@ -33,7 +33,7 @@
   "@version": "1.1",
   "arcs": [
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_2",
       "target": "fill_0_2",
       "weight": [
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_0_2",
       "target": "cell_0_2",
       "weight": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_3",
       "target": "fill_0_3",
       "weight": [
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_0_3",
       "target": "cell_0_3",
       "weight": [
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_5",
       "target": "fill_0_5",
       "weight": [
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_0_5",
       "target": "cell_0_5",
       "weight": [
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_6",
       "target": "fill_0_6",
       "weight": [
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_0_6",
       "target": "cell_0_6",
       "weight": [
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_7",
       "target": "fill_0_7",
       "weight": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_0_7",
       "target": "cell_0_7",
       "weight": [
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_8",
       "target": "fill_0_8",
       "weight": [
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_0_8",
       "target": "cell_0_8",
       "weight": [
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_1",
       "target": "fill_1_1",
       "weight": [
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_1_1",
       "target": "cell_1_1",
       "weight": [
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_2",
       "target": "fill_1_2",
       "weight": [
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_1_2",
       "target": "cell_1_2",
       "weight": [
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_6",
       "target": "fill_1_6",
       "weight": [
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_1_6",
       "target": "cell_1_6",
       "weight": [
@@ -177,7 +177,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_7",
       "target": "fill_1_7",
       "weight": [
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_1_7",
       "target": "cell_1_7",
       "weight": [
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_8",
       "target": "fill_1_8",
       "weight": [
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_1_8",
       "target": "cell_1_8",
       "weight": [
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_0",
       "target": "fill_2_0",
       "weight": [
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_2_0",
       "target": "cell_2_0",
       "weight": [
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_3",
       "target": "fill_2_3",
       "weight": [
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_2_3",
       "target": "cell_2_3",
       "weight": [
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_4",
       "target": "fill_2_4",
       "weight": [
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_2_4",
       "target": "cell_2_4",
       "weight": [
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_5",
       "target": "fill_2_5",
       "weight": [
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_2_5",
       "target": "cell_2_5",
       "weight": [
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_6",
       "target": "fill_2_6",
       "weight": [
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_2_6",
       "target": "cell_2_6",
       "weight": [
@@ -289,7 +289,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_8",
       "target": "fill_2_8",
       "weight": [
@@ -297,7 +297,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_2_8",
       "target": "cell_2_8",
       "weight": [
@@ -305,7 +305,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_1",
       "target": "fill_3_1",
       "weight": [
@@ -313,7 +313,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_3_1",
       "target": "cell_3_1",
       "weight": [
@@ -321,7 +321,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_2",
       "target": "fill_3_2",
       "weight": [
@@ -329,7 +329,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_3_2",
       "target": "cell_3_2",
       "weight": [
@@ -337,7 +337,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_3",
       "target": "fill_3_3",
       "weight": [
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_3_3",
       "target": "cell_3_3",
       "weight": [
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_5",
       "target": "fill_3_5",
       "weight": [
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_3_5",
       "target": "cell_3_5",
       "weight": [
@@ -369,7 +369,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_6",
       "target": "fill_3_6",
       "weight": [
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_3_6",
       "target": "cell_3_6",
       "weight": [
@@ -385,7 +385,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_7",
       "target": "fill_3_7",
       "weight": [
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_3_7",
       "target": "cell_3_7",
       "weight": [
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_1",
       "target": "fill_4_1",
       "weight": [
@@ -409,7 +409,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_4_1",
       "target": "cell_4_1",
       "weight": [
@@ -417,7 +417,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_2",
       "target": "fill_4_2",
       "weight": [
@@ -425,7 +425,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_4_2",
       "target": "cell_4_2",
       "weight": [
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_4",
       "target": "fill_4_4",
       "weight": [
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_4_4",
       "target": "cell_4_4",
       "weight": [
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_6",
       "target": "fill_4_6",
       "weight": [
@@ -457,7 +457,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_4_6",
       "target": "cell_4_6",
       "weight": [
@@ -465,7 +465,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_7",
       "target": "fill_4_7",
       "weight": [
@@ -473,7 +473,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_4_7",
       "target": "cell_4_7",
       "weight": [
@@ -481,7 +481,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_1",
       "target": "fill_5_1",
       "weight": [
@@ -489,7 +489,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_5_1",
       "target": "cell_5_1",
       "weight": [
@@ -497,7 +497,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_2",
       "target": "fill_5_2",
       "weight": [
@@ -505,7 +505,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_5_2",
       "target": "cell_5_2",
       "weight": [
@@ -513,7 +513,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_3",
       "target": "fill_5_3",
       "weight": [
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_5_3",
       "target": "cell_5_3",
       "weight": [
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_5",
       "target": "fill_5_5",
       "weight": [
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_5_5",
       "target": "cell_5_5",
       "weight": [
@@ -545,7 +545,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_6",
       "target": "fill_5_6",
       "weight": [
@@ -553,7 +553,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_5_6",
       "target": "cell_5_6",
       "weight": [
@@ -561,7 +561,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_7",
       "target": "fill_5_7",
       "weight": [
@@ -569,7 +569,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_5_7",
       "target": "cell_5_7",
       "weight": [
@@ -577,7 +577,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_0",
       "target": "fill_6_0",
       "weight": [
@@ -585,7 +585,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_6_0",
       "target": "cell_6_0",
       "weight": [
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_2",
       "target": "fill_6_2",
       "weight": [
@@ -601,7 +601,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_6_2",
       "target": "cell_6_2",
       "weight": [
@@ -609,7 +609,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_3",
       "target": "fill_6_3",
       "weight": [
@@ -617,7 +617,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_6_3",
       "target": "cell_6_3",
       "weight": [
@@ -625,7 +625,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_4",
       "target": "fill_6_4",
       "weight": [
@@ -633,7 +633,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_6_4",
       "target": "cell_6_4",
       "weight": [
@@ -641,7 +641,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_5",
       "target": "fill_6_5",
       "weight": [
@@ -649,7 +649,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_6_5",
       "target": "cell_6_5",
       "weight": [
@@ -657,7 +657,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_8",
       "target": "fill_6_8",
       "weight": [
@@ -665,7 +665,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_6_8",
       "target": "cell_6_8",
       "weight": [
@@ -673,7 +673,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_0",
       "target": "fill_7_0",
       "weight": [
@@ -681,7 +681,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_7_0",
       "target": "cell_7_0",
       "weight": [
@@ -689,7 +689,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_1",
       "target": "fill_7_1",
       "weight": [
@@ -697,7 +697,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_7_1",
       "target": "cell_7_1",
       "weight": [
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_2",
       "target": "fill_7_2",
       "weight": [
@@ -713,7 +713,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_7_2",
       "target": "cell_7_2",
       "weight": [
@@ -721,7 +721,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_6",
       "target": "fill_7_6",
       "weight": [
@@ -729,7 +729,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_7_6",
       "target": "cell_7_6",
       "weight": [
@@ -737,7 +737,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_7",
       "target": "fill_7_7",
       "weight": [
@@ -745,7 +745,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_7_7",
       "target": "cell_7_7",
       "weight": [
@@ -753,7 +753,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_0",
       "target": "fill_8_0",
       "weight": [
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_8_0",
       "target": "cell_8_0",
       "weight": [
@@ -769,7 +769,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_1",
       "target": "fill_8_1",
       "weight": [
@@ -777,7 +777,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_8_1",
       "target": "cell_8_1",
       "weight": [
@@ -785,7 +785,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_2",
       "target": "fill_8_2",
       "weight": [
@@ -793,7 +793,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_8_2",
       "target": "cell_8_2",
       "weight": [
@@ -801,7 +801,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_3",
       "target": "fill_8_3",
       "weight": [
@@ -809,7 +809,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_8_3",
       "target": "cell_8_3",
       "weight": [
@@ -817,7 +817,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_5",
       "target": "fill_8_5",
       "weight": [
@@ -825,7 +825,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_8_5",
       "target": "cell_8_5",
       "weight": [
@@ -833,7 +833,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_6",
       "target": "fill_8_6",
       "weight": [
@@ -841,7 +841,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "fill_8_6",
       "target": "cell_8_6",
       "weight": [
@@ -849,7 +849,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_0",
       "target": "check_solved",
       "weight": [
@@ -857,7 +857,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_1",
       "target": "check_solved",
       "weight": [
@@ -865,7 +865,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_2",
       "target": "check_solved",
       "weight": [
@@ -873,7 +873,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_3",
       "target": "check_solved",
       "weight": [
@@ -881,7 +881,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_4",
       "target": "check_solved",
       "weight": [
@@ -889,7 +889,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_5",
       "target": "check_solved",
       "weight": [
@@ -897,7 +897,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_6",
       "target": "check_solved",
       "weight": [
@@ -905,7 +905,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_7",
       "target": "check_solved",
       "weight": [
@@ -913,7 +913,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_0_8",
       "target": "check_solved",
       "weight": [
@@ -921,7 +921,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_0",
       "target": "check_solved",
       "weight": [
@@ -929,7 +929,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_1",
       "target": "check_solved",
       "weight": [
@@ -937,7 +937,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_2",
       "target": "check_solved",
       "weight": [
@@ -945,7 +945,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_3",
       "target": "check_solved",
       "weight": [
@@ -953,7 +953,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_4",
       "target": "check_solved",
       "weight": [
@@ -961,7 +961,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_5",
       "target": "check_solved",
       "weight": [
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_6",
       "target": "check_solved",
       "weight": [
@@ -977,7 +977,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_7",
       "target": "check_solved",
       "weight": [
@@ -985,7 +985,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_1_8",
       "target": "check_solved",
       "weight": [
@@ -993,7 +993,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_0",
       "target": "check_solved",
       "weight": [
@@ -1001,7 +1001,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_1",
       "target": "check_solved",
       "weight": [
@@ -1009,7 +1009,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_2",
       "target": "check_solved",
       "weight": [
@@ -1017,7 +1017,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_3",
       "target": "check_solved",
       "weight": [
@@ -1025,7 +1025,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_4",
       "target": "check_solved",
       "weight": [
@@ -1033,7 +1033,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_5",
       "target": "check_solved",
       "weight": [
@@ -1041,7 +1041,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_6",
       "target": "check_solved",
       "weight": [
@@ -1049,7 +1049,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_7",
       "target": "check_solved",
       "weight": [
@@ -1057,7 +1057,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_2_8",
       "target": "check_solved",
       "weight": [
@@ -1065,7 +1065,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_0",
       "target": "check_solved",
       "weight": [
@@ -1073,7 +1073,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_1",
       "target": "check_solved",
       "weight": [
@@ -1081,7 +1081,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_2",
       "target": "check_solved",
       "weight": [
@@ -1089,7 +1089,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_3",
       "target": "check_solved",
       "weight": [
@@ -1097,7 +1097,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_4",
       "target": "check_solved",
       "weight": [
@@ -1105,7 +1105,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_5",
       "target": "check_solved",
       "weight": [
@@ -1113,7 +1113,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_6",
       "target": "check_solved",
       "weight": [
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_7",
       "target": "check_solved",
       "weight": [
@@ -1129,7 +1129,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_3_8",
       "target": "check_solved",
       "weight": [
@@ -1137,7 +1137,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_0",
       "target": "check_solved",
       "weight": [
@@ -1145,7 +1145,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_1",
       "target": "check_solved",
       "weight": [
@@ -1153,7 +1153,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_2",
       "target": "check_solved",
       "weight": [
@@ -1161,7 +1161,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_3",
       "target": "check_solved",
       "weight": [
@@ -1169,7 +1169,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_4",
       "target": "check_solved",
       "weight": [
@@ -1177,7 +1177,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_5",
       "target": "check_solved",
       "weight": [
@@ -1185,7 +1185,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_6",
       "target": "check_solved",
       "weight": [
@@ -1193,7 +1193,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_7",
       "target": "check_solved",
       "weight": [
@@ -1201,7 +1201,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_4_8",
       "target": "check_solved",
       "weight": [
@@ -1209,7 +1209,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_0",
       "target": "check_solved",
       "weight": [
@@ -1217,7 +1217,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_1",
       "target": "check_solved",
       "weight": [
@@ -1225,7 +1225,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_2",
       "target": "check_solved",
       "weight": [
@@ -1233,7 +1233,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_3",
       "target": "check_solved",
       "weight": [
@@ -1241,7 +1241,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_4",
       "target": "check_solved",
       "weight": [
@@ -1249,7 +1249,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_5",
       "target": "check_solved",
       "weight": [
@@ -1257,7 +1257,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_6",
       "target": "check_solved",
       "weight": [
@@ -1265,7 +1265,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_7",
       "target": "check_solved",
       "weight": [
@@ -1273,7 +1273,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_5_8",
       "target": "check_solved",
       "weight": [
@@ -1281,7 +1281,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_0",
       "target": "check_solved",
       "weight": [
@@ -1289,7 +1289,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_1",
       "target": "check_solved",
       "weight": [
@@ -1297,7 +1297,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_2",
       "target": "check_solved",
       "weight": [
@@ -1305,7 +1305,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_3",
       "target": "check_solved",
       "weight": [
@@ -1313,7 +1313,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_4",
       "target": "check_solved",
       "weight": [
@@ -1321,7 +1321,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_5",
       "target": "check_solved",
       "weight": [
@@ -1329,7 +1329,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_6",
       "target": "check_solved",
       "weight": [
@@ -1337,7 +1337,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_7",
       "target": "check_solved",
       "weight": [
@@ -1345,7 +1345,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_6_8",
       "target": "check_solved",
       "weight": [
@@ -1353,7 +1353,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_0",
       "target": "check_solved",
       "weight": [
@@ -1361,7 +1361,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_1",
       "target": "check_solved",
       "weight": [
@@ -1369,7 +1369,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_2",
       "target": "check_solved",
       "weight": [
@@ -1377,7 +1377,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_3",
       "target": "check_solved",
       "weight": [
@@ -1385,7 +1385,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_4",
       "target": "check_solved",
       "weight": [
@@ -1393,7 +1393,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_5",
       "target": "check_solved",
       "weight": [
@@ -1401,7 +1401,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_6",
       "target": "check_solved",
       "weight": [
@@ -1409,7 +1409,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_7",
       "target": "check_solved",
       "weight": [
@@ -1417,7 +1417,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_7_8",
       "target": "check_solved",
       "weight": [
@@ -1425,7 +1425,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_0",
       "target": "check_solved",
       "weight": [
@@ -1433,7 +1433,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_1",
       "target": "check_solved",
       "weight": [
@@ -1441,7 +1441,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_2",
       "target": "check_solved",
       "weight": [
@@ -1449,7 +1449,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_3",
       "target": "check_solved",
       "weight": [
@@ -1457,7 +1457,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_4",
       "target": "check_solved",
       "weight": [
@@ -1465,7 +1465,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_5",
       "target": "check_solved",
       "weight": [
@@ -1473,7 +1473,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_6",
       "target": "check_solved",
       "weight": [
@@ -1481,7 +1481,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_7",
       "target": "check_solved",
       "weight": [
@@ -1489,7 +1489,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "cell_8_8",
       "target": "check_solved",
       "weight": [
@@ -1497,7 +1497,7 @@
       ]
     },
     {
-      "@type": "Arc",
+      "@type": "Arrow",
       "source": "check_solved",
       "target": "solved",
       "weight": [

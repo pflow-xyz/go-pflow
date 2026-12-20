@@ -367,7 +367,10 @@ func SaveJSONLD(net *petri.PetriNet, filename string, size, blockSize int, color
 
 	// Set type
 	if colored {
-		jsonLD["@type"] = "ColoredPetriNet"
+		// A pflow net's @type is PetriNet (https://pflow.xyz/schema/net.json); the
+		// colours are the token list and the "colors" block, which is how
+		// displayPuzzleInfo recognises a coloured puzzle.
+		jsonLD["@type"] = "PetriNet"
 		jsonLD["description"] = fmt.Sprintf("A %dx%d Sudoku puzzle modeled as a Colored Petri Net. Token colors represent digits 1-%d.", size, size, size)
 	} else if ode {
 		jsonLD["@type"] = "PetriNet"
@@ -471,7 +474,8 @@ func SaveJSONLD(net *petri.PetriNet, filename string, size, blockSize int, color
 	arcs := make([]interface{}, 0, len(net.Arcs))
 	for _, arc := range net.Arcs {
 		arcData := map[string]interface{}{
-			"@type":  "Arc",
+			// The editor's type for an arc (the ontology calls the class Arc).
+			"@type":  "Arrow",
 			"source": arc.Source,
 			"target": arc.Target,
 		}

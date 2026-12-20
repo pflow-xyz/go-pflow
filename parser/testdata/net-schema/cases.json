@@ -1,0 +1,3887 @@
+{
+ "_comment": "Shared vectors for the pflow net JSON Schema (net.schema.json, https://pflow.xyz/schema/net.json). 'schema' is the verdict of a draft 2020-12 validator; 'editor' is public/petri-validate.js validateNet(doc, {strict: true}).ok. Where they differ, 'why' says which is right and why the other differs. Engines that vendor the schema replay these vectors. Dedicated to the public domain under CC0 1.0.",
+ "cases": [
+  {
+   "name": "minimal net as the editor writes it",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "every optional field",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0,
+      "label": "Ready",
+      "description": "a place"
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "label": "Go",
+      "description": "a transition",
+      "role": "default",
+      "rate": 0.5,
+      "offset": 0
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ],
+    "name": "full",
+    "description": "every optional field",
+    "author": {
+     "@type": "Person",
+     "name": "A"
+    },
+    "parents": [
+     "z4EBexample"
+    ],
+    "goals": [
+     {
+      "label": "done",
+      "to": {
+       "q": 1
+      }
+     }
+    ],
+    "views": [
+     {
+      "id": "main",
+      "role": "board",
+      "title": "Main",
+      "places": [
+       "p"
+      ],
+      "transitions": [
+       "t"
+      ],
+      "links": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "bare document: only the three collections",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty token list (plain tokens)",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "two colours",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/red",
+     "https://pflow.xyz/tokens/blue"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1,
+       2
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1,
+       0
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "typed net (ResourceNet)",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "ResourceNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "capacity null is unbounded",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       null
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "capacity empty list",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "schema.org author as a string",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ],
+    "author": "someone"
+   }
+  },
+  {
+   "name": "weight component 0 (colour not involved)",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/red",
+     "https://pflow.xyz/tokens/blue"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       0,
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "inhibitor arc (place to transition)",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": true
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "read arc (transition to place, inhibitTransition)",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "fractional initial marking",
+   "schema": true,
+   "editor": false,
+   "why": "The ODE engines read fractional amounts and pflow_export writes them (parity/native/fixtures/tie.jsonld); the editor's validator calls a non-integer an error. Proposed: a warning there.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       0.5
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative initial marking",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       -1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "bare scalar initial",
+   "schema": false,
+   "editor": true,
+   "why": "Every reader accepts a bare number as a one-colour vector, but no writer writes it; the schema states what the writers write, the editor only warns.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": 1,
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "initial as a string",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       "1"
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative capacity",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       -1
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "fractional capacity",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       1.5
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "fractional weight",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1.5
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "bare weight 0",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": 0,
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "bare scalar weight",
+   "schema": false,
+   "editor": true,
+   "why": "As for a bare initial: read by everyone, written by no one; the editor warns.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": 2,
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "inhibitTransition not a boolean",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": "yes"
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "arc without a target",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "arc source not a string",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": 1,
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown key on a place",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0,
+      "colour": "red"
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown key on an arc (Shape B's inhibit)",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false,
+      "inhibit": true
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown key on a transition",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "delay": 1
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard on a transition",
+   "schema": true,
+   "editor": false,
+   "why": "shape_cid (pflow-rs pflow-canon, internal/shape) reads a transition's guard as part of the net's shape; the editor's strict mode does not know the key. Proposed: add guard to the editor's TRANSITION_KEYS.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "guard": "p >= 1"
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown top-level key",
+   "schema": true,
+   "editor": false,
+   "why": "The editor keeps unknown top-level keys and hashes them into the CID; published nets carry some (go-pflow's sudoku puzzle). Only the editor's strict mode refuses them.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ],
+    "puzzle": {
+     "size": 4
+    }
+   }
+  },
+  {
+   "name": "arc to an undeclared node",
+   "schema": true,
+   "editor": false,
+   "why": "Referential integrity: JSON Schema cannot compare a string with another object's keys.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "nowhere",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "id that is both a place and a transition",
+   "schema": true,
+   "editor": false,
+   "why": "JSON Schema cannot keep two objects' keys apart.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     },
+     "p": {
+      "x": 1,
+      "y": 1
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "initial above capacity",
+   "schema": true,
+   "editor": false,
+   "why": "JSON Schema cannot compare two arrays component by component.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       5
+      ],
+      "capacity": [
+       3
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "arc between two places",
+   "schema": true,
+   "editor": true,
+   "why": "Both accept it: JSON Schema cannot see node kinds, and the editor only warns, since stored nets carry such arcs (net-a) and go-pflow parses them. No engine fires along one.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "@type not a net type",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "CompositeNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "@type ColoredPetriNet",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "ColoredPetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "token not a list",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": "https://pflow.xyz/tokens/black",
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty label",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0,
+      "label": ""
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "blank label",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0,
+      "label": "   "
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "two-line label",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0,
+      "label": "a\nb"
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "101-character label",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "100-character label",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative rate",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "rate": -1
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "rate as a string",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "rate": "fast"
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "role not a string",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "role": 2
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "x as a string",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": "10",
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "fractional coordinates",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10.5,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": -3.25
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "fractional offset",
+   "schema": false,
+   "editor": true,
+   "why": "pflow-rs reads offset only as an integer (as_i64) and every writer writes one; the editor's validator accepts any number.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 1.5
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "reserved id (constructor)",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     },
+     "constructor": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "blank id",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     },
+     " ": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing arcs",
+   "schema": false,
+   "editor": true,
+   "why": "The editor reads a missing collection as empty and warns; the schema requires all three, as every writer writes them.",
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    }
+   }
+  },
+  {
+   "name": "places as a list (sim.pflow.xyz's shape)",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": [
+     {
+      "id": "p"
+     }
+    ],
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "@context another URL",
+   "schema": false,
+   "editor": true,
+   "why": "The editor does not check @context's value; a pflow net names https://pflow.xyz/schema (or an inline context).",
+   "doc": {
+    "@context": "https://example.org/ctx",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "@context inline object",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": {
+     "@vocab": "https://pflow.xyz/schema#"
+    },
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "parents not strings",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ],
+    "parents": [
+     1
+    ]
+   }
+  },
+  {
+   "name": "goal with a fractional count",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ],
+    "goals": [
+     {
+      "to": {
+       "q": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "goal with an extra key",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ],
+    "goals": [
+     {
+      "to": {
+       "q": 1
+      },
+      "by": 3
+     }
+    ]
+   }
+  },
+  {
+   "name": "view without an id",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ],
+    "views": [
+     {
+      "role": "board"
+     }
+    ]
+   }
+  },
+  {
+   "name": "view with an unknown role",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ],
+    "views": [
+     {
+      "id": "v",
+      "role": "stage"
+     }
+    ]
+   }
+  }
+ ]
+}
