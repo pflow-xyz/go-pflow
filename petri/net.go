@@ -96,9 +96,12 @@ func NewArc(source, target string, weight interface{}, inhibitTransition bool) *
 }
 
 // GetWeightSum returns the sum of all weight values.
-// Returns 1.0 if weight is empty.
+// Returns 1.0 if weight is empty, or is a lone 0: in a one-color net 0 is an
+// unset weight, as it is in metamodel's firing rule. (In a multi-color net a 0
+// component means the color is not involved; ExpandColors drops it, so an
+// unfolded net never carries one.)
 func (a *Arc) GetWeightSum() float64 {
-	if len(a.Weight) == 0 {
+	if len(a.Weight) == 0 || (len(a.Weight) == 1 && a.Weight[0] == 0) {
 		return 1.0
 	}
 	sum := 0.0

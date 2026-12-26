@@ -310,3 +310,32 @@ func TestToJSON_InhibitorArc(t *testing.T) {
 		t.Error("Expected inhibitTransition to be true")
 	}
 }
+
+// A guard cannot be kept in a PetriNet, so a net that has one is refused, by
+// both readers, naming the transition; an empty or absent guard loads.
+func TestFromJSON_RefusesGuards(t *testing.T) {
+	doc := func(guard string) []byte {
+		return []byte(`{"places":{"p":{"initial":[1]}},"transitions":{"free":{},"pay":{"x":1` + guard + `}},` +
+			`"arcs":[{"source":"p","target":"pay","weight":[1]},{"source":"p","target":"free","weight":[1]}]}`)
+	}
+	for _, guard := range []string{`,"guard":"p >= 1"`, `,"guard":"  p >= 1 "`, `,"guard":{"expr":"p >= 1"}`} {
+		for name, read := range map[string]func([]byte) error{
+			"FromJSON":      func(b []byte) error { _, err := FromJSON(b); return err },
+			"ModelFromJSON": func(b []byte) error { _, _, err := ModelFromJSON(b); return err },
+		} {
+			err := read(doc(guard))
+			if err == nil {
+				t.Errorf("%s reads a net with %s", name, guard)
+				continue
+			}
+			if !strings.Contains(err.Error(), `"pay"`) || !strings.Contains(err.Error(), "guard") || strings.Contains(err.Error(), `"free"`) {
+				t.Errorf("%s with %s: the error does not name the transition and its guard: %v", name, guard, err)
+			}
+		}
+	}
+	for _, guard := range []string{``, `,"guard":""`, `,"guard":"  "`, `,"guard":null`} {
+		if _, err := FromJSON(doc(guard)); err != nil {
+			t.Errorf("an empty guard (%s) is refused: %v", guard, err)
+		}
+	}
+}

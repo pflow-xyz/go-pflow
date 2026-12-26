@@ -5,6 +5,8 @@ package parser
 import (
 	"encoding/json"
 	"fmt"
+	"sort"
+	"strings"
 
 	"github.com/pflow-xyz/go-pflow/petri"
 )
@@ -24,6 +26,9 @@ import (
 //	    {"source": "p1", "target": "t1", "weight": [1, 0], "inhibitTransition": false}
 //	  ]
 //	}
+//
+// A transition's "guard" is refused unless it is empty: a PetriNet has nowhere
+// to keep one, and dropping it would fire the net as if it were unguarded.
 func FromJSON(data []byte) (*petri.PetriNet, error) {
 	var raw interface{}
 	if err := json.Unmarshal(data, &raw); err != nil {
@@ -33,6 +38,10 @@ func FromJSON(data []byte) (*petri.PetriNet, error) {
 	m, ok := raw.(map[string]interface{})
 	if !ok {
 		return nil, fmt.Errorf("JSON root must be an object")
+	}
+
+	if err := refuseGuards(m["transitions"]); err != nil {
+		return nil, err
 	}
 
 	net := petri.NewPetriNet()
@@ -160,6 +169,33 @@ func FromJSON(data []byte) (*petri.PetriNet, error) {
 	}
 
 	return net, nil
+}
+
+// refuseGuards returns an error naming every transition with a non-empty guard.
+func refuseGuards(transitions interface{}) error {
+	tm, _ := transitions.(map[string]interface{})
+	var guarded []string
+	for id, td := range tm {
+		tmap, _ := td.(map[string]interface{})
+		switch g := tmap["guard"].(type) {
+		case nil:
+		case string:
+			if strings.TrimSpace(g) != "" {
+				guarded = append(guarded, fmt.Sprintf("%q (%s)", id, strings.TrimSpace(g)))
+			}
+		default:
+			return fmt.Errorf("transition %q: guard is not a string", id)
+		}
+	}
+	if len(guarded) == 0 {
+		return nil
+	}
+	sort.Strings(guarded)
+	noun := "transition"
+	if len(guarded) > 1 {
+		noun = "transitions"
+	}
+	return fmt.Errorf("%s %s: guards are not evaluated here, and the net would fire as if unguarded; remove the guard or model it with places and arcs", noun, strings.Join(guarded, ", "))
 }
 
 // ToJSON serializes a Petri net to JSON bytes.

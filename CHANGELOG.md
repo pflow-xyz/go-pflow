@@ -7,6 +7,18 @@ stage-expansion and schedules landing in the engine.
 
 ## Unreleased
 
+- **`parser`: a guarded net is refused.** `FromJSON` and `ModelFromJSON` return
+  an error naming each transition whose `guard` is not empty. They used to drop
+  the guard, so the net fired as if it were unguarded. An empty or absent guard
+  loads as before.
+- **`petri`: a lone weight of 0 reads as 1 everywhere.** `Arc.GetWeightSum`
+  returns 1 for a weight of `0` or `[0]`, as `metamodel`'s firing rule already
+  did, so the reachability graph, the ODE solvers, `learn`, `actor` and the
+  other callers now agree with it; `validation` no longer reports such an arc.
+  In a multi-color net nothing changes: a 0 component means the color is not
+  involved. pflow.xyz's editor makes the same change; the `fires` vectors in
+  `parser/testdata/net-schema/cases.json` are replayed in JS, Go and Rust.
+
 - **`rewrite`: read and inhibitor arcs out, ordinary arcs in, each rewrite
   checked.** `ReadToLoop` turns a read arc into a consume/produce loop merged
   with the transition's arcs on the place (interleaving semantics only, not
@@ -30,7 +42,7 @@ stage-expansion and schedules landing in the engine.
   `parser/testdata/net-schema/`, sha256-pinned in `LOCK`). `net_schema_test.go`
   replays the vectors, checks that `ToJSON` writes only valid nets, reads
   `json.go`'s source so `FromJSON`/`ToJSON` use no key the schema lacks (and
-  names the schema keys they ignore: `rate`, `offset`, `description`, `guard`,
+  names the schema keys they ignore: `rate`, `offset`, `description`,
   `@type` and the top-level JSON-LD keys), and validates every net in the
   repository. Test-only dependency: `github.com/santhosh-tekuri/jsonschema/v6`
   (Apache-2.0). Three examples moved to the format the schema states:

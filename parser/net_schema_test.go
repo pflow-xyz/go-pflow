@@ -17,6 +17,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pflow-xyz/go-pflow/petri"
+	"github.com/pflow-xyz/go-pflow/reachability"
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
@@ -91,8 +93,9 @@ func validate(s *jsonschema.Schema, raw []byte) error {
 }
 
 // TestNetSchemaVectors replays the shared vectors: the schema's verdict on each,
-// and, for every net the schema accepts, that FromJSON reads it and that what
-// ToJSON writes back is itself valid.
+// and, for every net the schema accepts, that FromJSON reads it (or refuses it,
+// where the vector says "reader": false) and that what ToJSON writes back is
+// itself valid.
 func TestNetSchemaVectors(t *testing.T) {
 	s, _ := compileNetSchema(t)
 	raw, err := os.ReadFile(filepath.Join(netSchemaDir, "cases.json"))
@@ -103,6 +106,7 @@ func TestNetSchemaVectors(t *testing.T) {
 		Cases []struct {
 			Name   string          `json:"name"`
 			Schema bool            `json:"schema"`
+			Reader *bool           `json:"reader"`
 			Doc    json.RawMessage `json:"doc"`
 		} `json:"cases"`
 	}
@@ -121,6 +125,12 @@ func TestNetSchemaVectors(t *testing.T) {
 			continue
 		}
 		net, err := FromJSON(c.Doc)
+		if c.Reader != nil && !*c.Reader {
+			if err == nil {
+				t.Errorf("%s: FromJSON reads a net the vector says it refuses", c.Name)
+			}
+			continue
+		}
 		if err != nil {
 			t.Errorf("%s: the schema accepts it, FromJSON refuses it: %v", c.Name, err)
 			continue
@@ -133,6 +143,111 @@ func TestNetSchemaVectors(t *testing.T) {
 			t.Errorf("%s: ToJSON writes a net the schema refuses: %v\n%s", c.Name, err, out)
 		}
 	}
+}
+
+// TestNetSchemaFiringVectors replays the vectors' firing sequences through both
+// of go-pflow's firing rules: metamodel's, on the converted model, and the
+// reachability graph's, on the unfolded net. pflow-xyz replays them through
+// public/petri-sim.js and pflow-rs through its own rule.
+func TestNetSchemaFiringVectors(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join(netSchemaDir, "cases.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f struct {
+		Cases []struct {
+			Name  string          `json:"name"`
+			Doc   json.RawMessage `json:"doc"`
+			Fires []struct {
+				Transition string           `json:"transition"`
+				Marking    map[string][]int `json:"marking"`
+			} `json:"fires"`
+		} `json:"cases"`
+	}
+	if err := json.Unmarshal(raw, &f); err != nil {
+		t.Fatal(err)
+	}
+	fired := 0
+	for _, c := range f.Cases {
+		if c.Fires == nil {
+			continue
+		}
+		model, modelColors, err := ModelFromJSON(c.Doc)
+		if err != nil {
+			t.Errorf("%s: %v", c.Name, err)
+			continue
+		}
+		net, err := FromJSON(c.Doc)
+		if err != nil {
+			t.Errorf("%s: %v", c.Name, err)
+			continue
+		}
+		unfolded, netColors := net.ExpandColors()
+		start := reachability.Marking{}
+		for id, p := range unfolded.Places {
+			start[id] = int(p.GetTokenCount())
+		}
+		graph := reachability.NewGraph(unfolded, start)
+
+		engines := []struct {
+			name   string
+			colors *petri.ColorMap
+			mk     map[string]int
+			fire   func(string, map[string]int) map[string]int // nil when not enabled
+		}{
+			{"metamodel", modelColors, model.InitialMarking(), func(tr string, mk map[string]int) map[string]int {
+				if !model.Enabled(tr, mk) {
+					return nil
+				}
+				return model.Fire(tr, mk)
+			}},
+			{"reachability", netColors, start, func(tr string, mk map[string]int) map[string]int {
+				return graph.Fire(mk, tr)
+			}},
+		}
+		for _, e := range engines {
+			for i, step := range c.Fires {
+				fired++
+				next := e.fire(step.Transition, e.mk)
+				if (next != nil) != (step.Marking != nil) {
+					t.Errorf("%s: %s: step %d: enabled = %v, the vector says %v", c.Name, e.name, i, next != nil, step.Marking != nil)
+					break
+				}
+				if next == nil {
+					continue
+				}
+				e.mk = next
+				seen := 0
+				for place, tokens := range step.Marking {
+					for k, id := range colorPlaces(e.colors, place, len(tokens)) {
+						// ModelFromJSON drops a color copy no arc touches.
+						got, kept := next[id]
+						if !kept {
+							continue
+						}
+						seen++
+						if got != tokens[k] {
+							t.Errorf("%s: %s: step %d: %s holds %d, the vector says %d", c.Name, e.name, i, id, got, tokens[k])
+						}
+					}
+				}
+				if seen != len(next) {
+					t.Errorf("%s: %s: step %d: the vector names %d of %d places", c.Name, e.name, i, seen, len(next))
+				}
+			}
+		}
+	}
+	if fired == 0 {
+		t.Fatal("no firing vectors")
+	}
+}
+
+// colorPlaces is the ids a place's n color components unfold to.
+func colorPlaces(cm *petri.ColorMap, place string, n int) []string {
+	if cm == nil {
+		return []string{place}
+	}
+	return cm.Expanded[place][:n]
 }
 
 // schemaKeys is the property names the schema allows on a net and on its parts.
@@ -206,7 +321,7 @@ func TestNetSchemaReaderVocabulary(t *testing.T) {
 	ignored := map[string][]string{
 		"net":        {"@context", "@id", "@type", "@version", "author", "description", "goals", "name", "parents", "views"},
 		"Place":      {"@type", "description", "offset"},
-		"Transition": {"@type", "description", "guard", "offset", "rate"},
+		"Transition": {"@type", "description", "offset", "rate"},
 		"Arc":        {"@type"},
 	}
 	for p, keys := range allowed {
