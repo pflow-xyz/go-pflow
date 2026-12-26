@@ -5,9 +5,9 @@ AI-native command-line tool for Petri net modeling and simulation.
 ## Installation
 
 ```bash
+go install github.com/pflow-xyz/go-pflow/cmd/pflow@v0.37.0
+# Or from a checkout:
 go build -o pflow ./cmd/pflow
-# Or install to GOPATH/bin:
-go install ./cmd/pflow
 ```
 
 ## Quick Start
@@ -431,8 +431,10 @@ pflow version
 
 **Output**:
 ```
-pflow version 1.0.0
+pflow version v0.37.0
 ```
+
+A build with no version in it, such as `go run`, prints `devel`.
 
 Also available as `-v` or `--version`.
 

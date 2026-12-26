@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"runtime/debug"
 )
 
 func main() {
@@ -78,12 +79,22 @@ func main() {
 	case "help", "-h", "--help":
 		printUsage()
 	case "version", "-v", "--version":
-		fmt.Println("pflow version 1.0.0")
+		info, _ := debug.ReadBuildInfo()
+		fmt.Println("pflow version " + buildVersion(info))
 	default:
 		fmt.Fprintf(os.Stderr, "Unknown command: %s\n\n", command)
 		printUsage()
 		os.Exit(1)
 	}
+}
+
+// buildVersion is the module version Go recorded in the binary: the tag when it
+// was installed with `go install ...@v0.37.0`, "devel" when there is none.
+func buildVersion(info *debug.BuildInfo) string {
+	if info == nil || info.Main.Version == "" || info.Main.Version == "(devel)" {
+		return "devel"
+	}
+	return info.Main.Version
 }
 
 func printUsage() {
