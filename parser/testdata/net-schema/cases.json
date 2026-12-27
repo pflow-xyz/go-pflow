@@ -1,5 +1,5 @@
 {
- "_comment": "Shared vectors for the pflow net JSON Schema (net.schema.json, https://pflow.xyz/schema/net.json). 'schema' is the verdict of a draft 2020-12 validator; 'editor' is public/petri-validate.js validateNet(doc, {strict: true}).ok. Where they differ, 'why' says which is right and why the other differs. Engines that vendor the schema replay these vectors. Dedicated to the public domain under CC0 1.0.",
+ "_comment": "Shared vectors for the pflow net JSON Schema (net.schema.json, https://pflow.xyz/schema/net.json). 'schema' is the verdict of a draft 2020-12 validator; 'editor' is public/petri-validate.js validateNet(doc, {strict: true}).ok. Where they differ, 'why' says which is right and why the other differs. Engines that vendor the schema replay these vectors. 'reader': false marks a net the schema accepts and go-pflow's and pflow-rs's Shape A readers refuse. 'fires' is the shared firing vector: from the initial marking, fire each transition in turn; 'marking' is every place's per-colour tokens afterwards, or null where the transition is not enabled. JS (public/petri-sim.js), Go and Rust replay it. Dedicated to the public domain under CC0 1.0.",
  "cases": [
   {
    "name": "minimal net as the editor writes it",
@@ -696,6 +696,385 @@
    }
   },
   {
+   "name": "fires: a lone weight 0 in a one-colour net reads as 1",
+   "schema": true,
+   "editor": true,
+   "why": "Decided 2026-12-26: JS follows the Go and Rust firing rule, where 0 is an unset weight.",
+   "fires": [
+    {
+     "transition": "t",
+     "marking": {
+      "p": [
+       1
+      ],
+      "q": [
+       1
+      ]
+     }
+    },
+    {
+     "transition": "t",
+     "marking": {
+      "p": [
+       0
+      ],
+      "q": [
+       2
+      ]
+     }
+    },
+    {
+     "transition": "t",
+     "marking": null
+    }
+   ],
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       2
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       0
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "fires: a lone inhibitor weight 0 in a one-colour net reads as 1",
+   "schema": true,
+   "editor": true,
+   "fires": [
+    {
+     "transition": "t",
+     "marking": {
+      "p": [
+       1
+      ],
+      "q": [
+       1
+      ]
+     }
+    },
+    {
+     "transition": "t",
+     "marking": null
+    }
+   ],
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       2
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "q",
+      "target": "t",
+      "weight": [
+       0
+      ],
+      "inhibitTransition": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "fires: a 0 component of a coloured weight does not involve that colour",
+   "schema": true,
+   "editor": true,
+   "fires": [
+    {
+     "transition": "t",
+     "marking": {
+      "p": [
+       0,
+       0
+      ],
+      "q": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "transition": "t",
+     "marking": null
+    }
+   ],
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/red",
+     "https://pflow.xyz/tokens/blue"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       0,
+       2
+      ],
+      "capacity": [
+       0,
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0,
+       0
+      ],
+      "capacity": [
+       0,
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       0,
+       2
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       0,
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "fires: a lone weight 0 in a two-colour net involves no colour",
+   "schema": true,
+   "editor": true,
+   "fires": [
+    {
+     "transition": "t",
+     "marking": {
+      "p": [
+       0,
+       0
+      ],
+      "q": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "transition": "t",
+     "marking": {
+      "p": [
+       0,
+       0
+      ],
+      "q": [
+       2,
+       0
+      ]
+     }
+    }
+   ],
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/red",
+     "https://pflow.xyz/tokens/blue"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       0,
+       0
+      ],
+      "capacity": [
+       0,
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0,
+       0
+      ],
+      "capacity": [
+       0,
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       0
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1,
+       0
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
    "name": "inhibitor arc (place to transition)",
    "schema": true,
    "editor": true,
@@ -830,8 +1209,7 @@
   {
    "name": "fractional initial marking",
    "schema": true,
-   "editor": false,
-   "why": "The ODE engines read fractional amounts and pflow_export writes them (parity/native/fixtures/tie.jsonld); the editor's validator calls a non-integer an error. Proposed: a warning there.",
+   "editor": true,
    "doc": {
     "@context": "https://pflow.xyz/schema",
     "@type": "PetriNet",
@@ -1819,8 +2197,9 @@
   {
    "name": "guard on a transition",
    "schema": true,
-   "editor": false,
-   "why": "shape_cid (pflow-rs pflow-canon, internal/shape) reads a transition's guard as part of the net's shape; the editor's strict mode does not know the key. Proposed: add guard to the editor's TRANSITION_KEYS.",
+   "editor": true,
+   "reader": false,
+   "why": "A guard is part of the net's shape (shape_cid reads it), so the schema and the editor know the key; no Shape A reader can evaluate it, and dropping it would fire the net as if unguarded.",
    "doc": {
     "@context": "https://pflow.xyz/schema",
     "@type": "PetriNet",
@@ -1860,6 +2239,140 @@
       "x": 30,
       "y": 20,
       "guard": "p >= 1"
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty guard",
+   "schema": true,
+   "editor": true,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "guard": ""
+     }
+    },
+    "arcs": [
+     {
+      "@type": "Arrow",
+      "source": "p",
+      "target": "t",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     },
+     {
+      "@type": "Arrow",
+      "source": "t",
+      "target": "q",
+      "weight": [
+       1
+      ],
+      "inhibitTransition": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard not a string",
+   "schema": false,
+   "editor": false,
+   "doc": {
+    "@context": "https://pflow.xyz/schema",
+    "@type": "PetriNet",
+    "@version": "1.1",
+    "token": [
+     "https://pflow.xyz/tokens/black"
+    ],
+    "places": {
+     "p": {
+      "@type": "Place",
+      "initial": [
+       1
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 10,
+      "y": 20,
+      "offset": 0
+     },
+     "q": {
+      "@type": "Place",
+      "initial": [
+       0
+      ],
+      "capacity": [
+       0
+      ],
+      "x": 50,
+      "y": 20,
+      "offset": 1
+     }
+    },
+    "transitions": {
+     "t": {
+      "@type": "Transition",
+      "x": 30,
+      "y": 20,
+      "guard": 1
      }
     },
     "arcs": [

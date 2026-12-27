@@ -510,11 +510,7 @@ func (a *Analyzer) getTransitionInputs(transName string) map[string]int {
 	inputs := make(map[string]int)
 	for _, arc := range a.net.Arcs {
 		if arc.Target == transName && !arc.InhibitTransition {
-			weight := 1
-			if len(arc.Weight) > 0 {
-				weight = int(arc.Weight[0])
-			}
-			inputs[arc.Source] = weight
+			inputs[arc.Source] = int(arc.GetWeightSum())
 		}
 	}
 	return inputs

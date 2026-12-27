@@ -92,6 +92,10 @@ func TestArcGetWeightSum(t *testing.T) {
 		{"single value", 3.0, 3.0},
 		{"array", []float64{1.0, 2.0, 3.0}, 6.0},
 		{"empty", nil, 1.0}, // default is 1.0
+		{"lone zero", 0.0, 1.0},
+		{"lone zero in a vector", []float64{0}, 1.0},
+		{"zero component", []float64{0, 2}, 2.0},
+		{"all colors zero", []float64{0, 0}, 0.0},
 	}
 
 	for _, tt := range tests {

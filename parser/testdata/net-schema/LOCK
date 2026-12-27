@@ -2,8 +2,8 @@
 # https://pflow.xyz/schema/net.json and its shared vectors. CC0 1.0.
 # Do not edit these files here; change them in pflow-xyz and copy them.
 #
-# source: github.com/pflow-xyz/pflow-xyz @ fa3c8ea20dcd1bc483dbad5d83c0b083060c3cc6 (branch feat/net-json-schema)
+# source: github.com/pflow-xyz/pflow-xyz @ db6a624e93d9f802ed6fd62b618e42e4d991a54f (branch feat/net-json-schema)
 #
 # <sha256>  <file>  <path in pflow-xyz>
-fba256f72fed8c751a19a9950c0e710cfd2e38b3148c60b5878c2d92c137a70a  net.schema.json  internal/netschema/net.schema.json
-b35c3024871b6efbbce0f932f1d5dffc9e49f9e1a5932000a4e2abd949c33c0d  cases.json  internal/netschema/testdata/cases.json
+eb74798dcc8b3ef82059a673f3a4bf652201149af0a5c3e84a5063155db3187a  net.schema.json  internal/netschema/net.schema.json
+d05e4b0e222457ce95ebb91e8ff8efe836c8950c9b381b94e49825b4b9bf7252  cases.json  internal/netschema/testdata/cases.json

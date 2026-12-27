@@ -230,7 +230,7 @@
           "minimum": 0
         },
         "guard": {
-          "description": "A guard expression over place ids. shape_cid reads it as part of the net's shape. No firing engine evaluates it here: go-pflow's and pflow-rs's readers drop it, so the net fires as if unguarded.",
+          "description": "A guard expression over place ids. shape_cid reads it as part of the net's shape. No engine evaluates it in this format: go-pflow's and pflow-rs's readers refuse a net with a non-empty guard. Empty means none.",
           "type": "string"
         }
       },
@@ -254,7 +254,7 @@
           "$ref": "#/$defs/NodeId"
         },
         "weight": {
-          "description": "Tokens moved per firing, one component per token colour. Missing means [1]. A component of 0 means the colour is not involved (an all-zero vector reads as weight 1 in go-pflow and pflow-rs; see docs/net-schema.md).",
+          "description": "Tokens moved per firing, one component per token colour. Missing means [1]. In a coloured net a component of 0 means that colour is not involved; in a one-colour net a weight of [0] reads as 1, in every engine (docs/net-schema.md).",
           "type": "array",
           "items": {
             "$ref": "#/$defs/Count"
