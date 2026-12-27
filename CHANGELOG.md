@@ -5,7 +5,22 @@ project versions with `vMAJOR.MINOR.PATCH` tags and bumps minor (not patch)
 for a behavior change comparable in scope to this one — e.g. `v0.28.0` for
 stage-expansion and schedules landing in the engine.
 
-## Unreleased
+## v0.37.0
+
+Two new packages (`rewrite`, `lineage`), a new module beside this one (`cel`,
+not tagged), and these changes to what existing callers get:
+
+- `parser.FromJSON` and `ModelFromJSON` refuse a net with a guard; they used to
+  drop the guard.
+- `petri` reads a lone arc weight of 0 as 1, as `metamodel` already did.
+- `composite.SealNet` gives a new CID to a net with a `null` before a value in a
+  list, and to no other.
+- `verify` answers `proved` for `bounded` on some nets where it answered
+  `unknown`.
+- `codegen/solidity` writes different source, and the `examples/erc` schemas
+  have different CIDs.
+- On arm64 only, some portable SSA and SDE runs change in the last digit, to
+  what amd64, Rust and JavaScript already gave.
 
 - **`parser`: a guarded net is refused.** `FromJSON` and `ModelFromJSON` return
   an error naming each transition whose `guard` is not empty. They used to drop
@@ -92,14 +107,21 @@ stage-expansion and schedules landing in the engine.
     emitted as a parameter or event field; a guard's reference to a state is
     never a parameter; an input arc on an address or bool map clears the slot
     (`delete`); `isApproved` is a `bool`; a scalar `owner` address state starts
-    at the deployer. The generated ERC-20 and ERC-721 now compile apart from
-    the existing `currentEpoch` gap.
+    at the deployer. The generated ERC-20, ERC-721 and ERC-1155 now
+    compile (next entry).
   - `examples/erc/erc_test.go` runs each model with contract semantics over a
     bounded random walk (5 seeds × 4000 steps) and checks every declared
     constraint (`conservation`, `non_negative`, `ownership`, plus exact
     ERC-721 balance counts) after each firing, and pins the stranger,
     approve-sets and owner-only cases. The tokenmodel/dsl ERC-20 fixtures
     mirror the fixed model.
+
+- **`codegen/solidity`: generated contracts compile.** `currentEpoch` is
+  declared for every schema (events always emit it, but only vesting schemas
+  declared it), and a `balances` map keyed by id then account gets
+  `balanceOf(address account, uint256 id)`. The new test helper
+  `codegen/solidity/solctest` compiles the output with a real solc; CI pins
+  0.8.28 and requires it.
 
 - **`cel`: CEL validation of proposed firings**, a new Go module
   (`github.com/pflow-xyz/go-pflow/cel`, its own `go.mod`) that changes no
@@ -110,6 +132,50 @@ stage-expansion and schedules landing in the engine.
   is a pure value. Held, with pflow-rs's `pflow-cel`, to
   `cel/testdata/conformance.json`. Not tagged yet: `cel/go.mod` still
   replaces go-pflow with `../`. See `docs/cel-validation.md`.
+- **`cel`: the Rust and Go validators compared on random walks.**
+  `cel/cmd/celdiff` reads the walks pflow-rs's `cel_walks` example writes and
+  requires the same CEL text and the same verdict for every firing.
+- **`tokenmodel`: new optional schema fields**, all `omitempty`, so existing
+  documents marshal to the same bytes: `Action.Access`, `Action.Bindings`,
+  `Action.Errors`, `Action.Emits`, `State.Capacity`, `Arc.Batch`, and on
+  `Schema` the types, roles, genesis, genesis events, errors, views and
+  interfaces that the canonical contract standards declare.
+
+- **`composite.SealNet` follows sealing contract version 2**
+  (`composite.SealVersion`), as pflow.xyz does. JSON-LD drops a `null` inside a
+  list, so `capacity: [null, 3]` and `[3]`, two different nets, had one CID. A
+  `null` before a value is now sealed as `https://pflow.xyz/schema#null`;
+  trailing nulls are still dropped. Only a document with a null before a value
+  in a list gets a new CID.
+
+- **`verify`: `bounded` reads declared capacities.** A place is bounded when it
+  has a capacity, is covered by a semi-positive P-invariant, or has nothing
+  that adds to it; when every place is, the answer is `proved` structurally,
+  before any state search. Some nets that answered `unknown` at a small state
+  budget now answer `proved`.
+
+- **`stochastic`: the portable sampler is bit-identical on arm64.** Go fuses
+  `x*y+z` into one instruction there, which moved the last digit of some runs.
+  The products on the portable path are now rounded explicitly. amd64 results
+  and every golden are unchanged, and CI runs the tests on arm64 too.
+
+- **`lineage`: the model record**, a new package: where a net came from, its
+  licence, a curator's verdict and marks on its places and transitions, in a
+  JSON-LD object beside the net, so none of it moves the net's CID. It parses
+  and validates records, writes the RFC 8785 payload a signature covers, and is
+  held to the vectors pflow-xyz and pflow-rs share
+  (`lineage/testdata/record-vectors.json`).
+
+- **`cmd/pflow`: `pflow version` prints the version it was built from**
+  (`v0.37.0` when installed at that tag, `devel` when the build carries none).
+  It always printed `1.0.0`.
+
+- Bazel builds and tests the `cel` module, one conformance target per net
+  (`docs/bazel.md`).
+- Example models and documentation text are CC0 1.0 (`LICENSE-CONTENT`); code
+  stays MIT.
+
+## v0.36.0
 
 - **`composite`: four composition tools ported from pflow-rs** (`bundle_net`,
   `bundle_prove`, `bundle_check_proof`, `bundle_parts`), a new package that
@@ -120,9 +186,21 @@ stage-expansion and schedules landing in the engine.
   one (pflow-rs's and this package's records check each other), and
   `bundle_parts` is a 13-part catalog. Held to `composite/testdata/composite.json`
   (see its README).
+  `Opts.Context` and `CheckProofContext` stop a proof between searches.
 
-A new package, `saga`, and nothing else: no existing package, type or golden
-changes.
+## v0.35.0
+
+- **Breaking: `reachability`'s `Live` means L4 liveness**, computed from the
+  terminal strongly connected components of the reachability graph: every
+  transition can always fire again. The old meaning, every transition fires
+  somewhere, is `QuasiLive`; callers that relied on it switch to that.
+  `Result.Liveness` holds true / false / unknown verdicts with a replayable
+  witness, and a search that was cut short never answers true. `verify` gains
+  `KindL4Live` (`l4-live`); `KindLive` stays L1.
+
+## v0.34.0
+
+A new package, `saga`, and two changes in `tokenmodel`.
 
 - **`saga`: compensable steps as a Petri net.** A `Saga` is an ordered list of
   steps, each a forward transition paired with a compensation, plus the accounts
@@ -153,6 +231,15 @@ changes.
     void signature / cancel or replace, standalone and composed with a ledger
     and a chain — where an unconstrained `confirm` strands a failed commit and
     fusing it to `commit` does not.
+
+- **`tokenmodel.Runtime` honours arc weights, inhibitor and read arcs**
+  (`Arc.Weight`, `Arc.Type`). It moved one token per arc whatever the weight.
+  Schemas that set neither field behave as before.
+- **`tokenmodel/guard`: numbers are float64** (`7 / 2` is `3.5`), and a lone `&`
+  or `|`, a single `=`, an unknown byte or an unterminated string is a parse
+  error (the rest of the guard used to be dropped). `codegen/solidity` and
+  `zkcompile` refuse `/`, `%` and decimal literals, which their targets compute
+  differently.
 
 ## v0.33.0
 

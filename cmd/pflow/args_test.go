@@ -2,6 +2,7 @@ package main
 
 import (
 	"flag"
+	"runtime/debug"
 	"testing"
 )
 
@@ -246,5 +247,19 @@ func TestParseMarkingSpec(t *testing.T) {
 		if got[k] != v {
 			t.Errorf("%s = %d, want %d", k, got[k], v)
 		}
+	}
+}
+
+func TestBuildVersion(t *testing.T) {
+	for want, info := range map[string]*debug.BuildInfo{
+		"v0.37.0": {Main: debug.Module{Version: "v0.37.0"}},
+		"devel":   {Main: debug.Module{Version: "(devel)"}},
+	} {
+		if got := buildVersion(info); got != want {
+			t.Errorf("buildVersion(%q) = %q, want %q", info.Main.Version, got, want)
+		}
+	}
+	if got := buildVersion(nil); got != "devel" {
+		t.Errorf("a binary with no build info says %q, want devel", got)
 	}
 }

@@ -113,7 +113,8 @@ generated-learn goldens.
 ## Installation
 
 ```bash
-go get github.com/pflow-xyz/go-pflow
+go get github.com/pflow-xyz/go-pflow@v0.37.0                  # the library
+go install github.com/pflow-xyz/go-pflow/cmd/pflow@v0.37.0    # the pflow command
 ```
 
 ## Quick start
@@ -281,7 +282,11 @@ The `pflow` CLI provides simulation, analysis, verification and plotting from th
 
 ## Compatibility
 
-See [CHANGELOG.md](CHANGELOG.md) for breaking changes since the last tag.
+go-pflow is before 1.0: a minor version (`v0.37.0` to `v0.38.0`) may change
+behaviour or break an API, and [CHANGELOG.md](CHANGELOG.md) says where; a patch
+version does not. A net's CID and the goldens below are promised across
+versions, in pflow.xyz's
+[COMPATIBILITY.md](https://github.com/pflow-xyz/pflow-xyz/blob/main/docs/COMPATIBILITY.md).
 
 - Go 1.24.9+ (the `go` directive in `go.mod`; CI builds on 1.24)
 - Reads and writes the [pflow.xyz](https://pflow.xyz) JSON-LD format
